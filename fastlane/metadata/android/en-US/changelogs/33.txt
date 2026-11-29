@@ -1,8 +1,19 @@
-* New: Pin as many notes as you like, they stay at the top
-* New: Sidebar with all settings, list/grid switch and app version
-* New: Text formatting (headings, bold, italic, underline, bullet lists) with a formatting bar
-* New: Read mode, notes open formatted, tap "Edit" to change them
-* New: Categories created from a note are selected right away and listed first
-* Fixed: Categories are kept when hiding a note or restoring an old backup
-* Fixed: Several crashes
-* Translations updated
+Sidebar
+• All settings, list/grid switch and app version
+
+Formatting & read mode
+• Headings, bold, italic, underline, bullet lists
+• Notes open formatted, tap "Edit" to change them
+
+Notes
+• Pin as many notes as you like
+• Expand or collapse all notes at once
+
+Categories
+• Categories created from a note are selected and listed first
+• Kept when hiding a note or restoring an old backup
+
+Fixes
+• Several crashes fixed
+
+Translations updated
