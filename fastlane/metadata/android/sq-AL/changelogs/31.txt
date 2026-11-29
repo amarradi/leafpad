@@ -1,0 +1,8 @@
+U ndreq: Fshehja e shënimeve funksionon sërish.
+U ndreq: Krijimi i shënimeve përmes shkurtores së aplikacionit funksionon sërish (shtypeni ikonën e aplikacionit gjatë).
+U shtua dallim pamor mes shënimeve të fshehura dhe të dukshme (ikonë në krah të emrit të aplikacionit).
+U përditësuan lloje shkronjash – u hoqën shkronjat Robo Sans.
+Shënimet tani më tkurren si parazgjedhje dhe mund të zgjerohen dorazi.
+Që ta fshihni, ndani me të tjerë, ose fshini një shënim, shtypni gjatë mbi të.
+Kopjeruajtja dhe rikthimi janë sërish të përdorshëm. Shënimet tanimë ruhen në një kartelë ZIP.
+U bë më i lehtë leximi i listës së shënimeve; butoni “Krijoje” zvogëlohet teksa rrëshqitet
