@@ -231,13 +231,9 @@ public class DrawerController {
     private void showReleaseNotes() {
         ReleaseNote note = ReleaseNoteHelper.loadReleaseNote(activity);
         if (note == null) return;
-        // Zeilen im XML sind eingerückt, die Einrückung im Dialog entfernen
-        StringBuilder message = new StringBuilder();
-        for (String line : note.getContent().split("\n")) {
-            message.append(line.trim()).append('\n');
-        }
-        message.append('\n').append(note.getDate());
-        DialogHelper.showInfoDialog(activity, note.getTitle(), message.toString());
+        // Einrückung wird bereits im ReleaseNoteHelper entfernt
+        String message = note.getContent() + "\n\n" + note.getDate();
+        DialogHelper.showInfoDialog(activity, note.getTitle(), message);
     }
 
     private void close() {

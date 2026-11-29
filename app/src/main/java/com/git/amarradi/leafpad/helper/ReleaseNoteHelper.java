@@ -25,7 +25,7 @@ public class ReleaseNoteHelper {
                     if ("title".equals(tag)) {
                         title = parser.nextText().trim();
                     } else if ("content".equals(tag)) {
-                        content = parser.nextText().trim();
+                        content = stripIndent(parser.nextText());
                     } else if ("date".equals(tag)) {
                         date = parser.nextText().trim();
                     } else if ("time".equals(tag)) {
@@ -41,5 +41,15 @@ public class ReleaseNoteHelper {
             e.printStackTrace();
         }
         return null;
+    }
+
+    /** Zeilen im XML sind eingerückt: Einrückung jeder Zeile entfernen, Leerzeilen bleiben erhalten. */
+    private static String stripIndent(String text) {
+        StringBuilder result = new StringBuilder();
+        for (String line : text.trim().split("\n", -1)) {
+            if (result.length() > 0) result.append('\n');
+            result.append(line.trim());
+        }
+        return result.toString();
     }
 }
