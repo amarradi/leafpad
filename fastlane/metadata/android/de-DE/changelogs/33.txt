@@ -1,0 +1,19 @@
+Seitenleiste
+• Alle Einstellungen, Liste/Raster und Versionsanzeige
+
+Formatierung und Leseansicht
+• Überschriften, fett, kursiv, unterstrichen, Aufzählungen
+• Notizen öffnen formatiert, ändern über "Bearbeiten"
+
+Notizübersicht
+• Beliebig viele Notizen anpinnen
+• Alle Notizen aus- oder einklappen
+
+Kategorien
+• In der Notiz angelegte sind gleich ausgewählt und stehen oben
+• Bleiben beim Ausblenden und Wiederherstellen erhalten
+
+Korrekturen
+• Mehrere Abstürze behoben
+
+Übersetzungen aktualisiert

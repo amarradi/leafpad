@@ -8,6 +8,7 @@ import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MediatorLiveData;
 import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.Observer;
 import androidx.lifecycle.Transformations;
 
 import com.git.amarradi.leafpad.BuildConfig;
@@ -91,7 +92,8 @@ public class NoteViewModel extends AndroidViewModel {
     }
 
     private NoteEntity toEntity(Note n) {
-        return new NoteEntity(
+
+        NoteEntity e = new NoteEntity(
                 n.getId(),
                 n.getTitle() != null ? n.getTitle().trim() : "",
                 n.getBody() != null ? n.getBody().trim() : "",
@@ -100,10 +102,12 @@ public class NoteViewModel extends AndroidViewModel {
                 n.getCreateDate(),
                 n.isHide()
         );
+        e.isPinned = n.isPinned();
+        return e;
     }
 
     private Note fromEntity(NoteEntity e) {
-        return new Note(
+        Note n = new Note(
                 e.title,
                 e.body,
                 e.notedate,
@@ -113,6 +117,8 @@ public class NoteViewModel extends AndroidViewModel {
                 "",
                 e.id
         );
+        n.setPinned(e.isPinned);
+        return n;
     }
 
 
@@ -168,50 +174,6 @@ public class NoteViewModel extends AndroidViewModel {
         }
     }
 
-    public void setNoteHide() {
-        // 1. Hole die aktuell ausgewählte Notiz.
-        Note note = selectedNote.getValue();
-        if (note == null) {
-            // Falls keine Notiz ausgewählt ist, abbrechen.
-            return;
-        }
-
-        // 2. Toggle den Versteckt-Status der Notiz.
-        note.setHide(!note.isHide());
-
-        // 3. Hole die aktuelle Notizenliste aus dem LiveData.
-        List<Note> oldList = notesLiveData.getValue();
-        if (oldList == null) {
-            // Falls die Liste leer oder nicht initialisiert ist, abbrechen.
-            return;
-        }
-        // 4. Erstelle eine neue Kopie der Liste (damit LiveData die Änderung erkennt).
-        List<Note> newList = new ArrayList<>(oldList);
-
-        // 5. Finde die Position der geänderten Notiz in der Liste.
-        int index = -1;
-        for (int i = 0; i < newList.size(); i++) {
-            Note n = newList.get(i);
-            // Hier solltest du vergleichen, ob es wirklich dieselbe Notiz ist.
-            // Am besten anhand einer eindeutigen ID (z. B. note.getId()).
-            if (n.getId().equals(note.getId())) {
-                index = i;
-                break;
-            }
-        }
-
-        if (index != -1) {
-            // 6. Ersetze die alte Notiz durch die geänderte Version.
-            newList.set(index, note);
-
-            // 7. Setze die aktualisierte Liste als neuen Wert im LiveData.
-            notesLiveData.setValue(newList);
-
-            // (Optional: setze das geänderte Note-Objekt auch erneut im selectedNote-LiveData, falls nötig)
-            selectedNote.setValue(note);
-        }
-    }
-
     public void persist() {
         Note n = selectedNote.getValue();
         if (n == null) return;
@@ -222,17 +184,13 @@ public class NoteViewModel extends AndroidViewModel {
         } else {
             noteRepository.insert(toEntity(n));
             persistCategoriesForSelectedNote();
-            markNoteSavedOnly();
+            // Text UND Kategorien als gespeichert markieren. Vorher wurden nur Titel/Text
+            // übernommen; bei geänderten Kategorien hielt onPause die Notiz danach weiter
+            // für ungespeichert und schrieb alles ein zweites Mal.
+            markSaved();
         }
     }
 
-    private void markNoteSavedOnly() {
-        Note selected = selectedNote.getValue();
-        if (selected != null) {
-            originalNote.setValue(new Note(selected));
-        }
-        isNoteModified.setValue(false);
-    }
 
     public boolean isNewEntry(Note note) {
 
@@ -508,33 +466,60 @@ public class NoteViewModel extends AndroidViewModel {
             originalNote.setValue(note);
             // Copy to compare
             selectedNote.setValue(new Note(note));
-            noteRepository.getCategoryIdsForNote(note.getId()).observeForever(ids -> {
-                List<Long> safe = ids != null ? new ArrayList<>(ids) : new ArrayList<>();
-                originalCategoryIds.postValue(safe);
-                currentCategoryIds.postValue(new ArrayList<>(safe));
-            });
-
+            loadCategoryIdsOnce(note.getId());
         }
+    }
+
+    // Laufendes einmaliges Laden der Kategorie-IDs (siehe loadCategoryIdsOnce)
+    private LiveData<List<Long>> pendingCategoryIdsSource;
+    private Observer<List<Long>> pendingCategoryIdsObserver;
+
+    /**
+     * Lädt die Kategorie-IDs einer Notiz genau einmal als Ausgangszustand für den Editor.
+     *
+     * Früher hing hier ein observeForever, der nie entfernt wurde: Jede Auswahl einer Notiz
+     * fügte einen weiteren Dauer-Observer hinzu, und alte Observer überschrieben bei jeder
+     * DB-Änderung die Kategorien der gerade ausgewählten Notiz.
+     */
+    private void loadCategoryIdsOnce(String noteId) {
+        cancelPendingCategoryIdsLoad();
+
+        LiveData<List<Long>> source = noteRepository.getCategoryIdsForNote(noteId);
+        Observer<List<Long>> observer = new Observer<List<Long>>() {
+            @Override
+            public void onChanged(List<Long> ids) {
+                cancelPendingCategoryIdsLoad();
+
+                // Inzwischen eine andere Notiz ausgewählt? Dann gehört das Ergebnis nicht mehr dazu.
+                Note selected = selectedNote.getValue();
+                if (selected == null || !noteId.equals(selected.getId())) return;
+
+                List<Long> safe = ids != null ? new ArrayList<>(ids) : new ArrayList<>();
+                originalCategoryIds.setValue(safe);
+                currentCategoryIds.setValue(new ArrayList<>(safe));
+            }
+        };
+        pendingCategoryIdsSource = source;
+        pendingCategoryIdsObserver = observer;
+        source.observeForever(observer);
+    }
+
+    private void cancelPendingCategoryIdsLoad() {
+        if (pendingCategoryIdsSource != null && pendingCategoryIdsObserver != null) {
+            pendingCategoryIdsSource.removeObserver(pendingCategoryIdsObserver);
+        }
+        pendingCategoryIdsSource = null;
+        pendingCategoryIdsObserver = null;
+    }
+
+    @Override
+    protected void onCleared() {
+        cancelPendingCategoryIdsLoad();
+        super.onCleared();
     }
 
     public void loadNotes() {
         rebuildNotesList(allNoteEntities.getValue(), showHiddenLiveData.getValue());
-    }
-
-    public void loadNoteById(String id) {
-        noteRepository.getNoteById(id).observeForever(entity -> {
-            if (entity == null) return;
-
-            Note note = fromEntity(entity);
-            originalNote.setValue(new Note(note)); // Deep copy
-            selectedNote.setValue(note);
-        });
-
-        noteRepository.getCategoryIdsForNote(id).observeForever(ids -> {
-            List<Long> safe = ids != null ? new ArrayList<>(ids) : new ArrayList<>();
-            originalCategoryIds.postValue(safe);
-            currentCategoryIds.postValue(new ArrayList<>(safe));
-        });
     }
 
     public LiveData<NoteEntity> getNoteEntityById(String id) {
@@ -558,10 +543,6 @@ public class NoteViewModel extends AndroidViewModel {
     }
 
 
-
-    public void selectNote(Note note) {
-        setNote(note);
-    }
 
     public void saveNote(Context context, Note note) {
         noteRepository.insert(toEntity(note));
@@ -601,12 +582,13 @@ public class NoteViewModel extends AndroidViewModel {
         return result;
     }
 
+    /**
+     * Aktuelle Kategorie-Auswahl der Notiz im Editor – inklusive noch nicht gespeicherter
+     * Änderungen (vorher kam hier der Stand aus der Datenbank, sodass ein zweites Öffnen
+     * des Pickers vor dem Speichern die alte Auswahl zeigte).
+     */
     public LiveData<List<Long>> getSelectedCategoryIds() {
-        Note note = selectedNote.getValue();
-        if (note == null) {
-            return new MutableLiveData<>(new ArrayList<>());
-        }
-        return noteRepository.getCategoryIdsForNote(note.getId());
+        return currentCategoryIds;
     }
 
 
@@ -694,5 +676,19 @@ public class NoteViewModel extends AndroidViewModel {
 
     public LiveData<List<CategoryEntity>> getCategoriesForNoteId(String noteId) {
         return noteRepository.getCategoriesForNoteId(noteId);
+    }
+
+    public void togglePin(Note note) {
+        if(note == null) return;
+        noteRepository.setPinned(note.getId(), !note.isPinned());
+    }
+
+    /**
+     * Schaltet nur das hide-Flag in der DB um. Kategorien und andere Felder
+     * bleiben unberührt; die Liste aktualisiert sich über die Room-LiveData.
+     */
+    public void toggleHide(Note note) {
+        if (note == null) return;
+        noteRepository.setHidden(note.getId(), !note.isHide());
     }
 }

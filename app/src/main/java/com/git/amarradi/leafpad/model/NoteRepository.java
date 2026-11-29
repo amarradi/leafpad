@@ -106,4 +106,12 @@ public class NoteRepository {
         }
     }
 
+    public void setPinned(String id, boolean pinned) {
+        dbExecutor.execute(()->noteDao.setPinned(id,pinned));
+    }
+
+    public void setHidden(String id, boolean hide) {
+        dbExecutor.execute(() -> noteDao.setHidden(id, hide));
+    }
+
 }

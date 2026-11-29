@@ -43,8 +43,6 @@ public class Leafpad extends Application {
         super.onCreate();
         instance = this;
 
-        PreferenceManager.setDefaultValues(this, R.xml.preferences, false);
-
         LeafstoreImporter.importIfNeeded(this);
 
         migrateOldDesignMode();
@@ -262,6 +260,18 @@ public class Leafpad extends Application {
         }
         prefs.edit().putStringSet(PREF_COLLAPSED_NOTES, collapsId).apply();
 
+    }
+
+    /** Mehrere Notizen auf einmal auf- bzw. zuklappen (für "Alle ausklappen/einklappen"). */
+    public void setNotesExpanded(java.util.Collection<String> noteIds, boolean expanded) {
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
+        java.util.Set<String> expandedIds = getCollapsedNotes();
+        if (expanded) {
+            expandedIds.addAll(noteIds);
+        } else {
+            expandedIds.removeAll(noteIds);
+        }
+        prefs.edit().putStringSet(PREF_COLLAPSED_NOTES, expandedIds).apply();
     }
 
     public String getSortMode() {

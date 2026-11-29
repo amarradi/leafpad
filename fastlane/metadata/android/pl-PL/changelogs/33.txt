@@ -1,0 +1,18 @@
+Pasek boczny
+• Wszystkie ustawienia, widok lista/siatka i wersja aplikacji
+
+Formatowanie i tryb odczytu
+• Nagłówki, pogrubienie, kursywa, podkreślenie, listy punktowane
+• Notatki otwierają się sformatowane, zmiany przez „Edytuj”
+
+Notatki
+• Przypinaj dowolną liczbę notatek na górze listy
+
+Kategorie
+• Utworzone w notatce są od razu zaznaczone i na początku listy
+• Zachowane przy ukrywaniu notatki i przywracaniu kopii
+
+Poprawki
+• Naprawiono kilka awarii aplikacji
+
+Zaktualizowano tłumaczenia

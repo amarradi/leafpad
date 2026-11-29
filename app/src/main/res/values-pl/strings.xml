@@ -201,4 +201,25 @@
     <string name="sort_title_asc">Tytuł A-Z</string>
     <string name="sort_title_desc">Tytuł Z-A</string>
     <string name="sort_date_asc">najpierw najstarsze</string>
+    <string name="action_pin_note">Przypnij notatkę</string>
+    <string name="action_unpin_note">Odepnij notatkę</string>
+    <string name="pinned_note_description">Ta notatka jest przypięta</string>
+    <string name="drawer_list_view">Widok listy</string>
+    <string name="drawer_github">Kod źródłowy w serwisie GitHub</string>
+    <string name="drawer_grid_view">Widok siatki</string>
+    <string name="drawer_translate">Pomóż w tłumaczeniu</string>
+    <string name="drawer_open">Otwórz nawigację</string>
+    <string name="drawer_rate">Oceń aplikację</string>
+    <string name="format_clear">Wyczyść formatowanie</string>
+    <string name="fab_label_edit">Edytuj</string>
+    <string name="format_italic">Kursywa</string>
+    <string name="format_underline">Podkreślenie</string>
+    <string name="format_bullet">Lista punktowana</string>
+    <string name="format_heading">Nagłówek (H1, H2, H3)</string>
+    <string name="fab_read">Edycja zakończona</string>
+    <string name="fab_edit">Edytuj notatkę</string>
+    <string name="fab_label_read">Czytaj</string>
+    <string name="format_bold">Pogrubienie</string>
+    <string name="expand_all">Expand all</string>
+    <string name="collapse_all">Collapse all</string>
 </resources>

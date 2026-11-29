@@ -23,12 +23,14 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.preference.PreferenceManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.SimpleItemAnimator;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
 import com.git.amarradi.leafpad.adapter.NoteAdapter;
 import com.git.amarradi.leafpad.adapter.OnReleaseNoteCloseListener;
 import com.git.amarradi.leafpad.fragment.NoteActionsBottomSheet;
 import com.git.amarradi.leafpad.helper.DialogHelper;
+import com.git.amarradi.leafpad.helper.DrawerController;
 import com.git.amarradi.leafpad.helper.ShareHelper;
 import com.git.amarradi.leafpad.model.Note;
 import com.git.amarradi.leafpad.viewmodel.NoteViewModel;
@@ -36,7 +38,6 @@ import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 
 import java.util.ArrayList;
-import java.util.Objects;
 
 public class MainActivity extends AppCompatActivity implements SharedPreferences.OnSharedPreferenceChangeListener, OnReleaseNoteCloseListener {
 
@@ -49,6 +50,10 @@ public class MainActivity extends AppCompatActivity implements SharedPreferences
     private boolean firstNotesLoad = true;
 
     private ImageView toolbarTitleIcon;
+
+    private boolean scrollToTopAfterSort = false;
+
+    private DrawerController drawerController;
 
     @SuppressLint("RestrictedApi")
     @RequiresApi(api = Build.VERSION_CODES.O)
@@ -83,10 +88,15 @@ public class MainActivity extends AppCompatActivity implements SharedPreferences
 
         noteViewModel.getCombinedNotes().observe(this, combinedList -> {
             noteAdapter.setCombinedList(combinedList);
+            invalidateOptionsMenu();
 
             if (firstNotesLoad) {
                 recyclerView.post(() -> recyclerView.scrollToPosition(0));
                 firstNotesLoad = false;
+            } else if (scrollToTopAfterSort) {
+                recyclerView.post(() -> recyclerView.scrollToPosition(0));
+                scrollToTopAfterSort = false;
+                
             }
 
             updateEmptyState();
@@ -96,7 +106,16 @@ public class MainActivity extends AppCompatActivity implements SharedPreferences
 
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
-        Objects.requireNonNull(getSupportActionBar()).setDefaultDisplayHomeAsUpEnabled(true);
+
+        // Sidebar (ersetzt den früheren Einstellungs-Bildschirm).
+        // Listener erst nach setSupportActionBar setzen, sonst wird er überschrieben.
+        drawerController = new DrawerController(
+                this,
+                findViewById(R.id.drawer_layout),
+                findViewById(R.id.nav_view),
+                findViewById(R.id.coordinator),
+                () -> Leafpad.getInstance().toggleLayoutMode(recyclerView, noteAdapter));
+        toolbar.setNavigationOnClickListener(v -> drawerController.open());
 
         View customTitleView = getLayoutInflater().inflate(R.layout.toolbar_title_with_icon, toolbar, false);
 
@@ -118,7 +137,6 @@ public class MainActivity extends AppCompatActivity implements SharedPreferences
                     }
                 }
 
-                noteViewModel.selectNote(note);
                 Intent intent = new Intent(MainActivity.this, NoteEditActivity.class);
                 intent.putExtra(Leafpad.EXTRA_NOTE_ID, note.getId());
                 intent.putExtra("is_new_note", false);
@@ -136,6 +154,12 @@ public class MainActivity extends AppCompatActivity implements SharedPreferences
 
 
         recyclerView.setAdapter(noteAdapter);
+        // Titel von "Alle ausklappen/einklappen" aktuell halten
+        noteAdapter.setExpandStateListener(this::invalidateOptionsMenu);
+        RecyclerView.ItemAnimator animator = recyclerView.getItemAnimator();
+        if (animator instanceof SimpleItemAnimator) {
+            ((SimpleItemAnimator) animator).setSupportsChangeAnimations(false);
+        }
         noteViewModel.getCategoriesByNoteId().observe(this, map -> {
             noteAdapter.setCategoriesByNoteId(map);
         });
@@ -163,7 +187,7 @@ public class MainActivity extends AppCompatActivity implements SharedPreferences
         });
         if (BuildConfig.DEBUG) {
             fab.setOnLongClickListener(v -> {
-                seedTestNotes(25);
+                seedTestNotes();
                 return true;
             });
         }
@@ -182,7 +206,7 @@ public class MainActivity extends AppCompatActivity implements SharedPreferences
 
     }
 
-    private void seedTestNotes(int count) {
+    private void seedTestNotes() {
         new Thread(() -> {
             String[] sampleCategories = {"Rezept", "Test"};
             java.text.SimpleDateFormat dateFormat = new java.text.SimpleDateFormat("dd.MM.yyyy", java.util.Locale.getDefault());
@@ -193,7 +217,7 @@ public class MainActivity extends AppCompatActivity implements SharedPreferences
             com.git.amarradi.leafpad.model.AppDatabase db =
                     com.git.amarradi.leafpad.model.AppDatabase.getInstance(getApplicationContext());
 
-            for (int i = 1; i <= count; i++) {
+            for (int i = 1; i <= 25; i++) {
                 String id = com.git.amarradi.leafpad.model.Note.makeId();
 
                 com.git.amarradi.leafpad.model.NoteEntity entity = new com.git.amarradi.leafpad.model.NoteEntity(
@@ -282,14 +306,15 @@ public class MainActivity extends AppCompatActivity implements SharedPreferences
 
     private void showNoteActionsBottomSheet(Note note) {
         NoteActionsBottomSheet sheet = NoteActionsBottomSheet.newInstance(note, new NoteActionsBottomSheet.OnNoteActionListener() {
+
+            @Override
+            public void onPinToggle(Note note) {
+                scrollToTopAfterSort = true;
+                noteViewModel.togglePin(note);
+            }
             @Override
             public void onHideToggle(Note note) {
-                noteViewModel.selectNote(note);
-                noteViewModel.setNoteHide();
-                Note updatedNote = noteViewModel.getSelectedNote().getValue();
-                if (updatedNote != null) {
-                    noteViewModel.saveNote(MainActivity.this, updatedNote);
-                }
+                noteViewModel.toggleHide(note);
             }
 
             @Override
@@ -317,6 +342,7 @@ public class MainActivity extends AppCompatActivity implements SharedPreferences
         super.onResume();
         Leafpad.getInstance().applyCurrentLayoutMode(recyclerView, noteAdapter);
         noteViewModel.loadNotes();
+        drawerController.refreshSwitches();
     }
 
     @SuppressLint("UseCompatLoadingForDrawables")
@@ -325,8 +351,6 @@ public class MainActivity extends AppCompatActivity implements SharedPreferences
         getMenuInflater().inflate(R.menu.menu_main, menu);
         android.view.MenuItem item = menu.findItem(R.id.item_show_hidden);
 
-        SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(this);
-        String savedLayout = sharedPreferences.getString(Leafpad.PREF_LAYOUT_MODE, "list");
         Boolean showHidden = noteViewModel.getShowHidden().getValue();
         if (showHidden == null) {
             showHidden = false;
@@ -338,11 +362,10 @@ public class MainActivity extends AppCompatActivity implements SharedPreferences
             item.setIcon(getDrawable(R.drawable.btn_show));
             item.setTitle(getString(R.string.show_hidden));
         }
-        MenuItem layoutItem = menu.findItem(R.id.item_toggle_layout);
-        if ("grid".equals(savedLayout)) {
-            layoutItem.setIcon(R.drawable.ic_listview);
-        } else {
-            layoutItem.setIcon(R.drawable.ic_gridview);
+
+        MenuItem expandItem = menu.findItem(R.id.item_expand_all);
+        if (expandItem != null && noteAdapter != null) {
+            expandItem.setTitle(noteAdapter.isAnyExpanded() ? R.string.collapse_all : R.string.expand_all);
         }
 
         String currentSort = noteViewModel.getSortMode().getValue();
@@ -375,38 +398,31 @@ public class MainActivity extends AppCompatActivity implements SharedPreferences
     @Override
     public boolean onOptionsItemSelected(@NonNull android.view.MenuItem item) {
         switch (item.getItemId()) {
-            case R.id.item_settings:
-                startActivity(new Intent(this, SettingsActivity.class));
-                return true;
             case R.id.item_show_hidden:
                 toggleShowHidden(item);
                 return true;
-            case R.id.item_toggle_layout:
-                Leafpad.getInstance().toggleLayoutMode(recyclerView, noteAdapter);
+            case R.id.item_expand_all:
+                noteAdapter.setAllExpanded(!noteAdapter.isAnyExpanded());
                 invalidateOptionsMenu();
                 return true;
             case R.id.action_search:
                 Intent searchIntent = new Intent(this, SearchActivity.class);
                 startActivity(searchIntent);
                 return true;
-            case R.id.item_about:
-                Intent aboutIntent = new Intent(this, AboutActivity.class);
-                startActivity(aboutIntent);
-                return true;
             case R.id.sort_date_desc:
-                noteViewModel.setSortMode("date_desc");
+                changeSortMode("date_desc");
                 invalidateOptionsMenu();
                 return true;
             case R.id.sort_date_asc:
-                noteViewModel.setSortMode("date_asc");
+                changeSortMode("date_asc");
                 invalidateOptionsMenu();
                 return true;
             case R.id.sort_title_asc:
-                noteViewModel.setSortMode("title_asc");
+                changeSortMode("title_asc");
                 invalidateOptionsMenu();
                 return true;
             case R.id.sort_title_desc:
-                noteViewModel.setSortMode("title_desc");
+                changeSortMode("title_desc");
                 invalidateOptionsMenu();
                 return true;
         }
@@ -433,6 +449,17 @@ public class MainActivity extends AppCompatActivity implements SharedPreferences
         }
         Leafpad.getInstance().saveShowHidden(newValue);
     }
+
+    private void changeSortMode(String newMode) {
+        String current = noteViewModel.getSortMode().getValue();
+        if (newMode.equals(current)) {
+            return; // gleiche Sortierung nochmal gewählt: nichts tun
+        }
+        scrollToTopAfterSort = true;
+        noteViewModel.setSortMode(newMode);
+        invalidateOptionsMenu();
+    }
+
     public interface NoteClickListener {
         void onNoteClicked(Note note);
         void onNoteIconClicked(Note note, View anchor);

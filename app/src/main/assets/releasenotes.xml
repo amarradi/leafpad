@@ -1,18 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <releasenote>
-    <title>Leafpad 1.24 - Was hat sich verändert</title>
+    <title>Leafpad 1.25 - Was hat sich verändert</title>
     <content>
-        * Fehler behoben: zu kleiner Button zum Ein-ausklappen der Notizen vergrößert
-        * Fehler behoben: Suchergebnisse wurde als geändert erkannt.
-        * Fehler behoben: Einstellungen werden jetzt direkt geladen (Danke an @Label)
-        * Fehler behoben: Ansicht bei der Nutzung von Tablets verbessert
-        * Schritgrößen angepasst
-        * Leerzeichen am Ende der Notizen (Titel und Notiz) werden gelöscht
-        * Neue Icons hinzugefügt
-        * Übersetzungen aktualisiert
-        * Sortierung der Notizen hinzugefügt
-        * Neue Sprache hinzugefügt
+        Neu: Seitenleiste
+        • Alle Einstellungen in der Seitenleiste, ersetzt den bisherigen Einstellungsbildschirm
+        • Umschalten zwischen Listen- und Rasteransicht
+        • Versionsanzeige am Ende der Seitenleiste
+
+        Neu: Formatierung und Leseansicht
+        • Überschriften, fett, kursiv, unterstrichen und Aufzählungen über eine Leiste beim Schreiben
+        • Notizen öffnen formatiert in der Leseansicht und lassen sich über "Bearbeiten" ändern
+
+        Notizübersicht optimiert
+        • Beliebig viele Notizen anpinnen, sie stehen dann am Anfang
+        • Alle Notizen auf einmal aus- oder einklappen über das Menü
+        • Mehr Infos in der Übersicht sichtbar
+        • Nach dem Sortieren wird nach oben gescrollt
+
+        Kategorien optimiert
+        • Eine aus der Notiz heraus angelegte Kategorie ist gleich ausgewählt
+        • Die Kategorien einer Notiz stehen bei der Auswahl oben
+        • Auswahl durch Antippen der ganzen Zeile
+        • Korrektur: Kategorien bleiben beim Ausblenden einer Notiz erhalten
+        • Korrektur: Wiederherstellen einer alten Sicherung löscht keine Kategorien mehr
+
+        Korrekturen
+        • Absturz beim schnellen Verlassen einer Notiz behoben
+        • Absturz nach Sichern oder Wiederherstellen behoben
+        • Stabilität beim Bearbeiten von Notizen verbessert
+        • Aus der Suche geöffnete Notizen führen immer zurück zur Suche
+        • Leere neue Notizen werden ohne Hinweis verworfen
+        • Die Toolbar bleibt beim Scrollen weiß
+
+        Sprachen
+        • Übersetzungen aktualisiert
+        • Neue Sprache hinzugefügt
     </content>
-    <date>27.07.2026</date>
-    <time>07:07</time>
+    <date>27.11.2026</date>
+    <time>23:09</time>
 </releasenote>
