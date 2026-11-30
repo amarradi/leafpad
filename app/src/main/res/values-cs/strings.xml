@@ -211,13 +211,13 @@
     <string name="drawer_open">Otevřít navigaci</string>
     <string name="drawer_rate">Ohodnotit aplikaci</string>
     <string name="format_clear">Vymazat formátování</string>
-    <string name="fab_label_edit">Editovat</string>
+    <string name="fab_label_edit">Upravit</string>
     <string name="format_italic">Kurzíva</string>
     <string name="format_underline">Podtržení</string>
     <string name="format_bullet">Odrážkový seznam</string>
     <string name="format_heading">Nadpisy (H1, H2, H3)</string>
-    <string name="fab_read">Ukončit editování</string>
-    <string name="fab_edit">Editovat poznámku</string>
+    <string name="fab_read">Ukončit upravováním</string>
+    <string name="fab_edit">Upravit poznámku</string>
     <string name="fab_label_read">Číst</string>
     <string name="format_bold">Tučně</string>
     <string name="expand_all">Rozbalit vše</string>
