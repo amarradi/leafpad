@@ -212,7 +212,7 @@
     <string name="format_heading">标题 (H1, H2, H3)</string>
     <string name="fab_read">完成编辑</string>
     <string name="fab_edit">编辑笔记</string>
-    <string name="fab_label_read">阅读</string>
+    <string name="fab_label_read">只读</string>
     <string name="format_bold">粗体</string>
     <string name="expand_all">展开所有</string>
     <string name="collapse_all">折叠所有</string>
