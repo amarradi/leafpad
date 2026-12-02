@@ -202,9 +202,9 @@
     <string name="sort_title_asc">Titel A-Z</string>
     <string name="sort_title_desc">Titel Z-A</string>
     <string name="sort_date_asc">älteste zuerst</string>
-    <string name="action_pin_note">Pin note</string>
-    <string name="action_unpin_note">Unpin note</string>
-    <string name="pinned_note_description">This note is pinned</string>
+    <string name="action_pin_note">Notiz anheften</string>
+    <string name="action_unpin_note">Notiz lösen</string>
+    <string name="pinned_note_description">Diese Notiz ist angeheftet</string>
     <string name="drawer_open">Navigation öffnen</string>
     <string name="drawer_rate">App bewerten</string>
     <string name="drawer_github">Quellcode auf GitHub</string>

@@ -1,1 +1,1 @@
-Jednoduchý deník na poznámky
+Jednoduchý, soukromý deník na poznámky s formátováním textu
