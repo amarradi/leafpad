@@ -14,8 +14,8 @@ android {
         applicationId = "com.git.amarradi.leafpad"
         minSdkVersion 25
         targetSdkVersion 36
-        versionCode = 33
-        versionName = "1.25"
+        versionCode = 34
+        versionName = "1.26"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         resourceConfigurations += [

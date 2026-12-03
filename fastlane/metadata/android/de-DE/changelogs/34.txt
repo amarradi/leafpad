@@ -1,0 +1,8 @@
+Leiste im Editor
+• Lesen und Schreiben über eine Leiste am unteren Rand umschalten, kein Knopf verdeckt mehr den Text
+• Brille für die Leseansicht, Stift zum Schreiben, Formatierung in derselben Leiste
+
+Optik
+• Menüs, Seitenleiste und Dialoge in einheitlichen Farben passend zum Grün
+
+Übersetzungen aktualisiert
