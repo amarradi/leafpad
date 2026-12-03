@@ -207,14 +207,12 @@
     <string name="drawer_open">Hap lëvizjen</string>
     <string name="drawer_rate">Vlerësojeni aplikacionin</string>
     <string name="format_clear">Spastroja formatimin</string>
-    <string name="fab_label_edit">Përpunojeni</string>
     <string name="format_italic">Të pjerrëta</string>
     <string name="format_underline">Të nënvijëzuara</string>
     <string name="format_bullet">Listë me toptha</string>
     <string name="format_heading">Krye (K1, K2, K3)</string>
-    <string name="fab_read">Përpunimi mbaroi</string>
+    <string name="fab_read">Lexoni shënimin</string>
     <string name="fab_edit">Përpunoni shënim</string>
-    <string name="fab_label_read">Lexojeni</string>
     <string name="format_bold">Të trasha</string>
     <string name="expand_all">Zgjeroje krejt</string>
     <string name="collapse_all">Tkurri krejt</string>

@@ -211,14 +211,12 @@
     <string name="drawer_open">Otwórz nawigację</string>
     <string name="drawer_rate">Oceń aplikację</string>
     <string name="format_clear">Wyczyść formatowanie</string>
-    <string name="fab_label_edit">Edytuj</string>
     <string name="format_italic">Kursywa</string>
     <string name="format_underline">Podkreślenie</string>
     <string name="format_bullet">Lista punktowana</string>
     <string name="format_heading">Nagłówek (H1, H2, H3)</string>
-    <string name="fab_read">Edycja zakończona</string>
+    <string name="fab_read">Czytaj notatkę</string>
     <string name="fab_edit">Edytuj notatkę</string>
-    <string name="fab_label_read">Czytaj</string>
     <string name="format_bold">Pogrubienie</string>
     <string name="expand_all">Rozwiń wszystko</string>
     <string name="collapse_all">Zwiń wszystko</string>

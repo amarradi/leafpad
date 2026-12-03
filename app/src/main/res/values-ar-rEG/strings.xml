@@ -215,14 +215,12 @@
     <string name="drawer_open">تصفح مفتوح</string>
     <string name="drawer_rate">قيّم التطبيق</string>
     <string name="format_clear">تنسيق واضح</string>
-    <string name="fab_label_edit">يحرر</string>
     <string name="format_italic">مائل</string>
     <string name="format_underline">ضع خطاً تحته</string>
     <string name="format_bullet">قائمة النقاط</string>
     <string name="format_heading">العنوان (H1، H2، H3)</string>
-    <string name="fab_read">تم الانتهاء من التحرير</string>
+    <string name="fab_read">قراءة الملاحظة</string>
     <string name="fab_edit">ملاحظة التحرير</string>
-    <string name="fab_label_read">يقرأ</string>
     <string name="format_bold">عريض</string>
     <string name="expand_all">عرض الكل</string>
     <string name="collapse_all">غلق الكل</string>

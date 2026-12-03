@@ -211,14 +211,12 @@
     <string name="drawer_open">Открыть навигацию</string>
     <string name="drawer_rate">Оценить приложение</string>
     <string name="format_clear">Очистить форматирование</string>
-    <string name="fab_label_edit">Редактировать</string>
     <string name="format_italic">Курсив</string>
     <string name="format_underline">Подчёрнутый</string>
     <string name="format_bullet">Маркированный список</string>
     <string name="format_heading">Заголовок (H1, H2, H3)</string>
-    <string name="fab_read">Редактирование завершено</string>
+    <string name="fab_read">Читать заметку</string>
     <string name="fab_edit">Изменить заметку</string>
-    <string name="fab_label_read">Читать</string>
     <string name="format_bold">Жирный</string>
     <string name="expand_all">Развернуть всё</string>
     <string name="collapse_all">Свернуть всё</string>

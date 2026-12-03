@@ -207,14 +207,12 @@
     <string name="drawer_open">Ava menüü</string>
     <string name="drawer_rate">Hinda seda rakendust</string>
     <string name="format_clear">Eemalda vorming</string>
-    <string name="fab_label_edit">Muuda</string>
     <string name="format_italic">Kaldkiri</string>
     <string name="format_underline">Allajoonitud kiri</string>
     <string name="format_bullet">Nummerdamata loend</string>
     <string name="format_heading">Pealkiri (H1, H2, H3)</string>
-    <string name="fab_read">Muutmine on valmis</string>
+    <string name="fab_read">Loe märget</string>
     <string name="fab_edit">Muuda märget</string>
-    <string name="fab_label_read">Loe</string>
     <string name="format_bold">Paks kiri</string>
     <string name="expand_all">Laienda kõik</string>
     <string name="collapse_all">Ahenda kõik</string>

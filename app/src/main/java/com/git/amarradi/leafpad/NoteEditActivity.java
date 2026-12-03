@@ -26,6 +26,7 @@ import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.TooltipCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.widget.NestedScrollView;
@@ -45,7 +46,6 @@ import com.git.amarradi.leafpad.viewmodel.NoteViewModel;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.color.MaterialColors;
-import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.textfield.TextInputLayout;
@@ -79,7 +79,8 @@ public class NoteEditActivity extends AppCompatActivity implements ColorPickerDi
     private static final String STATE_READ_MODE = "read_mode";
     private boolean readMode = false;
     private TextView bodyRead;
-    private ExtendedFloatingActionButton modeFab;
+    private MaterialButton modeToggle;
+    private View formatButtons;
     //private boolean isUIConfigured = false;
     private String configuredNoteId = null;
     private MenuItem saveMenuItem;
@@ -118,23 +119,19 @@ public class NoteEditActivity extends AppCompatActivity implements ColorPickerDi
             int nav = insets.getInsets(WindowInsetsCompat.Type.systemBars()).bottom;
             int bottom = Math.max(ime, nav);
 
-            // Formatierungsleiste sitzt direkt über Tastatur bzw. Navigationsleiste
-            View formatBar = findViewById(R.id.format_bar);
-            ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) formatBar.getLayoutParams();
-            if (lp.bottomMargin != bottom) {
-                lp.bottomMargin = bottom;
-                formatBar.setLayoutParams(lp);
+            // Bottom Bar (immer sichtbar): Inhalt sitzt direkt über Tastatur bzw.
+            // Navigationsleiste, die Fläche reicht nach M3 bis zum unteren Bildschirmrand
+            // (unter der Tastatur verdeckt). Der Text bekommt unten so viel Platz, dass
+            // nichts verdeckt wird.
+            View bottomBar = findViewById(R.id.bottom_bar);
+            int barSpace = getResources().getDimensionPixelSize(R.dimen.bottom_bar_height);
+            ViewGroup.LayoutParams lp = bottomBar.getLayoutParams();
+            if (lp.height != barSpace + bottom) {
+                lp.height = barSpace + bottom;
+                bottomBar.setLayoutParams(lp);
             }
-            int barSpace = formatBar.getVisibility() == View.VISIBLE
-                    ? getResources().getDimensionPixelSize(R.dimen.format_bar_height) : 0;
+            bottomBar.setPadding(bottomBar.getPaddingLeft(), 0, bottomBar.getPaddingRight(), bottom);
             view.setPadding(0, 0, 0, bottom + barSpace);
-
-            ViewGroup.MarginLayoutParams fabLp = (ViewGroup.MarginLayoutParams) modeFab.getLayoutParams();
-            int fabBottom = bottom + barSpace + getResources().getDimensionPixelSize(R.dimen.fab_margin);
-            if (fabLp.bottomMargin != fabBottom) {
-                fabLp.bottomMargin = fabBottom;
-                modeFab.setLayoutParams(fabLp);
-            }
             return insets;
         });
 
@@ -379,8 +376,9 @@ public class NoteEditActivity extends AppCompatActivity implements ColorPickerDi
         bodyEdit = findViewById(R.id.body_edit);
         bodyScroll = findViewById(R.id.body_scroll);
         bodyRead = findViewById(R.id.body_read);
-        modeFab = findViewById(R.id.fab_mode);
-        modeFab.setOnClickListener(v -> {
+        formatButtons = findViewById(R.id.format_buttons_scroll);
+        modeToggle = findViewById(R.id.mode_toggle);
+        modeToggle.setOnClickListener(v -> {
             readMode = !readMode;
             applyMode(true);
         });
@@ -405,10 +403,9 @@ public class NoteEditActivity extends AppCompatActivity implements ColorPickerDi
         };
 
         bodyEdit.setOnFocusChangeListener((v, hasFocus) -> {
-            // Formatierungsleiste nur, solange im Text getippt wird
-            View formatBar = findViewById(R.id.format_bar);
-            formatBar.setVisibility(hasFocus ? View.VISIBLE : View.GONE);
-            ViewCompat.requestApplyInsets(findViewById(R.id.body_scroll));
+            // Formatierungsknöpfe nur, solange im Text getippt wird. INVISIBLE statt GONE,
+            // damit der Umschalter rechts in der Bottom Bar nicht springt.
+            formatButtons.setVisibility(hasFocus ? View.VISIBLE : View.INVISIBLE);
             if (hasFocus) {
                 bodyEdit.postDelayed(this::scrollToCursor, 250);
             }
@@ -426,7 +423,9 @@ public class NoteEditActivity extends AppCompatActivity implements ColorPickerDi
      * bodyEdit; die Leseansicht zeigt ihn nur formatiert an. Speichern läuft unverändert
      * über Zurück/Dialog/onPause.
      *
-     * @param userAction true, wenn per FAB umgeschaltet wurde (dann Tastatur/Fokus setzen)
+     * Das Icon des Umschalters zeigt immer den Zielmodus (Brille = Lesen, Stift = Schreiben).
+     *
+     * @param userAction true, wenn per Umschalter gewechselt wurde (dann Tastatur/Fokus setzen)
      */
     private void applyMode(boolean userAction) {
         View bodyLayout = findViewById(R.id.body_text_input_layout);
@@ -444,15 +443,12 @@ public class NoteEditActivity extends AppCompatActivity implements ColorPickerDi
             updateReadView();
             bodyLayout.setVisibility(View.GONE);
             bodyRead.setVisibility(View.VISIBLE);
-            modeFab.setIconResource(R.drawable.ic_edit);
-            modeFab.setText(R.string.fab_label_edit);
-            modeFab.setContentDescription(getString(R.string.fab_edit));
+            formatButtons.setVisibility(View.INVISIBLE);
+            setModeToggle(R.drawable.ic_edit, R.string.fab_edit);
         } else {
             bodyRead.setVisibility(View.GONE);
             bodyLayout.setVisibility(View.VISIBLE);
-            modeFab.setIconResource(R.drawable.ic_check);
-            modeFab.setText(R.string.fab_label_read);
-            modeFab.setContentDescription(getString(R.string.fab_read));
+            setModeToggle(R.drawable.ic_read, R.string.fab_read);
             if (userAction) {
                 bodyEdit.requestFocus();
                 Editable text = bodyEdit.getText();
@@ -460,6 +456,13 @@ public class NoteEditActivity extends AppCompatActivity implements ColorPickerDi
                 if (imm != null) imm.showSoftInput(bodyEdit, InputMethodManager.SHOW_IMPLICIT);
             }
         }
+    }
+
+    private void setModeToggle(int iconRes, int descriptionRes) {
+        String description = getString(descriptionRes);
+        modeToggle.setIconResource(iconRes);
+        modeToggle.setContentDescription(description);
+        TooltipCompat.setTooltipText(modeToggle, description);
     }
 
     private void updateReadView() {

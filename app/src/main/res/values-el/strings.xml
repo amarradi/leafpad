@@ -207,14 +207,12 @@
     <string name="drawer_open">Άνοιγμα πλοήγησης</string>
     <string name="drawer_rate">Βαθμολογήστε την εφαρμογή</string>
     <string name="format_clear">Καθαρισμός μορφοποίησης</string>
-    <string name="fab_label_edit">Επεξεργασία</string>
     <string name="format_italic">Πλάγια</string>
     <string name="format_underline">Με υπογράμμιση</string>
     <string name="format_bullet">Λίστα με κουκκίδες</string>
     <string name="format_heading">Κεφαλίδα (H1, H2, H3)</string>
-    <string name="fab_read">Ολοκλήρωση επεξεργασίας</string>
+    <string name="fab_read">Ανάγνωση σημείωσης</string>
     <string name="fab_edit">Επεξεργασία σημείωσης</string>
-    <string name="fab_label_read">Ανάγνωση</string>
     <string name="format_bold">Έντονα</string>
     <string name="expand_all">Επέκταση όλων</string>
     <string name="collapse_all">Σύμπτυξη όλων</string>

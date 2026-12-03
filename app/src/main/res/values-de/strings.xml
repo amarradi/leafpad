@@ -216,9 +216,7 @@
     <string name="format_underline">Unterstrichen</string>
     <string name="format_bullet">Aufzählung</string>
     <string name="fab_edit">Notiz bearbeiten</string>
-    <string name="fab_read">Bearbeiten beenden</string>
+    <string name="fab_read">Notiz lesen</string>
     <string name="format_heading">Überschrift (H1, H2, H3)</string>
     <string name="format_clear">Formatierung entfernen</string>
-    <string name="fab_label_edit">Bearbeiten</string>
-    <string name="fab_label_read">Lesen</string>
 </resources>
