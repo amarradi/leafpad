@@ -134,7 +134,7 @@
     <string name="note_shared">Note shared</string>
     <string name="theme_preference">Theme</string>
     <string name="created_txt">created at</string>
-    <string name="notification_of_change_description">Notify about changes in notes</string>
+    <string name="notification_of_change_description">Ask whether to save changes when leaving a note</string>
     <string name="country_title_uzbek">Uzbek</string>
     <string name="cancel">Cancel</string>
     <string name="action_remove">Remove note</string>
@@ -143,7 +143,7 @@
     <string name="country_title_arabic">Arabic</string>
     <string name="keep_screen_on_summary">Prevent the screen from turning off while using Leafpad</string>
     <string name="category_already_exists">Category allready exists</string>
-    <string name="notification_of_change">Notification of changes</string>
+    <string name="notification_of_change">Ask before saving</string>
     <string name="edited_text">Edited at</string>
     <string name="not_initialized">Leafpad not initialized yet!</string>
     <string name="body_hint">Note</string>

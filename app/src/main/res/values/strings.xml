@@ -37,8 +37,8 @@
     <string name="darkmode_preference_key">darkmode</string>
     <string name="system_preference_key">follow system (standard)</string>
     <string name="theme_summary">Toggle between dark and light theme</string>
-    <string name="notification_of_change">Notification of changes</string>
-    <string name="notification_of_change_description">Notify about changes in notes</string>
+    <string name="notification_of_change">Ask before saving</string>
+    <string name="notification_of_change_description">Ask whether to save changes when leaving a note</string>
     <string name="unsaved_changes_title">Unsaved changes</string>
     <string name="unsaved_changes_message">Your note has changed. Do you want to save or discard the changes?</string>
     <string name="save_changes">Save Changes</string>
