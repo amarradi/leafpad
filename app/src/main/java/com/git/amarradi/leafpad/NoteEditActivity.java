@@ -325,15 +325,22 @@ public class NoteEditActivity extends AppCompatActivity implements ColorPickerDi
             if (shareText != null && !shareText.isEmpty()) {
 
                 Note newNote = new Note("", "", "", "", "", false, "", Note.makeId());
-                newNote.setTitle(getString(R.string.imported));
                 newNote.setBody(shareText);
                 newNote.setNotedate();
                 newNote.setNotetime();
                 newNote.setCreateDate();
-                noteViewModel.saveNote(getApplicationContext(), newNote);
 
-                setResult(RESULT_OK);
-                finish();
+                // Nur das Popup zeigen, nicht den leeren Editor dahinter
+                findViewById(android.R.id.content).setVisibility(View.INVISIBLE);
+
+                // Titel frei wählbar; leer oder nur Leerzeichen → Standardtitel.
+                // Gespeichert wird immer, auch beim Schließen des Popups.
+                DialogHelper.showShareTitleDialog(this, getString(R.string.imported), title -> {
+                    newNote.setTitle(title);
+                    noteViewModel.saveNote(getApplicationContext(), newNote);
+                    setResult(RESULT_OK);
+                    finish();
+                });
             }
         }
     }

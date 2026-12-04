@@ -25,6 +25,7 @@ import com.git.amarradi.leafpad.Leafpad;
 import com.git.amarradi.leafpad.R;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
 import com.jaredrummler.android.colorpicker.ColorPickerDialog;
 
 import java.lang.ref.WeakReference;
@@ -186,6 +187,49 @@ public class DialogHelper {
             }
             return actionId == EditorInfo.IME_ACTION_DONE;
         });
+    }
+
+    /**
+     * Titel für Text, der von einer anderen App an Leafpad geteilt wurde.
+     * Gespeichert wird immer: Ein leeres Feld oder nur Leerzeichen ergeben den Standardtitel,
+     * ebenso das Schließen per Zurück-Taste oder Tipp neben den Dialog.
+     */
+    public static void showShareTitleDialog(Context context, String defaultTitle, Consumer<String> onSave) {
+        View view = LayoutInflater.from(context).inflate(R.layout.dialog_title_required, null);
+        TextInputLayout titleLayout = view.findViewById(R.id.title_required_layout);
+        TextInputEditText titleInput = view.findViewById(R.id.title_required_edit);
+        titleLayout.setPlaceholderText(defaultTitle);
+
+        AlertDialog dialog = new MaterialAlertDialogBuilder(context)
+                .setTitle(R.string.share_title_dialog_title)
+                .setMessage(R.string.share_title_dialog_message)
+                .setView(view)
+                .setPositiveButton(R.string.save_note,
+                        (d, w) -> onSave.accept(titleOrDefault(titleInput, defaultTitle)))
+                // onCancel kommt nur bei Zurück/Tipp daneben, nicht beim Button
+                .setOnCancelListener(d -> onSave.accept(defaultTitle))
+                .create();
+
+        Window window = dialog.getWindow();
+        if (window != null) {
+            window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
+        }
+        dialog.show();
+        titleInput.requestFocus();
+
+        titleInput.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_DONE) {
+                dialog.dismiss();
+                onSave.accept(titleOrDefault(titleInput, defaultTitle));
+                return true;
+            }
+            return false;
+        });
+    }
+
+    private static String titleOrDefault(TextInputEditText input, String defaultTitle) {
+        String title = textOf(input);
+        return title.isEmpty() ? defaultTitle : title;
     }
 
     private static String textOf(TextInputEditText input) {
