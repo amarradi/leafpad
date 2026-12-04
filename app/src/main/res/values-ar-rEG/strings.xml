@@ -224,4 +224,7 @@
     <string name="format_bold">عريض</string>
     <string name="expand_all">عرض الكل</string>
     <string name="collapse_all">غلق الكل</string>
+    <string name="save_note">Save</string>
+    <string name="share_title_dialog_title">Title for the note</string>
+    <string name="share_title_dialog_message">Leave empty to use the default title.</string>
 </resources>

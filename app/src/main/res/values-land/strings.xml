@@ -216,4 +216,7 @@
     <string name="format_bold">Bold</string>
     <string name="expand_all">Expand all</string>
     <string name="collapse_all">Collapse all</string>
+    <string name="save_note">Save</string>
+    <string name="share_title_dialog_title">Title for the note</string>
+    <string name="share_title_dialog_message">Leave empty to use the default title.</string>
 </resources>

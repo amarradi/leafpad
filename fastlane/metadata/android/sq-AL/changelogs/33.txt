@@ -1,0 +1,14 @@
+Anështyllë
+• Krejt rregullimet, ndërrim listë/mozaik dhe version aplikacioni
+
+Formatim & mënyrë lexim
+• Krye, të trasha, të pjerrëta, të nënvijëzuara, lista me toptha
+• Shënimet hapen të formatuara. Prekni “Përpunoni”, që t’i ndryshoni
+
+Shënime
+• Fiksoni sa shënime të doni
+• Zgjeroni, ose tkurrni krejt shënimet njëherësh
+
+Kategori
+• Kategoritë e krijuara nga një shënim përzgjidhen dhe shfaqen të parat
+• Mbahen, kur fshihet një shënim, apo rikthehet një kopjeruajtje e vjetër
