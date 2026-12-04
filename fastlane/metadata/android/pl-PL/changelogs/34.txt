@@ -1,0 +1,12 @@
+Pasek edycji
+• Przełączanie między trybem czytania a pisania za pomocą paska u dołu ekranu – żaden przycisk nie zasłania już tekstu.
+• Ikona okularów trybu czytania, pióro trybu pisania oraz przejrzyste ikony formatowania w jednym pasku.
+
+Szybsze dodawanie tytułów
+• Brak tytułu? Wpisz go bezpośrednio w polu tekstowym i zapisz.
+• Udostępniony tekst: nadaj mu tytuł po otrzymaniu.
+
+Wygląd
+• Menu, pasek boczny i okna w spójnej kolorystyce, dopasowanej do zielonego motywu.
+
+Zaktualizowano tłumaczenia
