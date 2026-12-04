@@ -97,8 +97,8 @@
     <string name="search_hint">Për ç’po shihni?</string>
     <string name="discard">Hidhi tej</string>
     <string name="startIconDescription">Fushë kërkimesh</string>
-    <string name="notification_of_change_description">Njofto rreth ndryshimesh në shënime</string>
-    <string name="notification_of_change">Njoftim ndryshimesh</string>
+    <string name="notification_of_change_description">Pyet në të ruhen apo jo ndryshimet, kur lihet një shënim</string>
+    <string name="notification_of_change">Pyet para ruajtjesh</string>
     <string name="not_initialized">Leafpad-i ende i pagatitur!</string>
     <string name="unsaved_changes_message">Shënimi juaj është ndryshuar. Doni të ruhen ndryshimet, apo të hidhen tej?</string>
     <string name="unsaved_changes_title">Ndryshime të paruajtura</string>
