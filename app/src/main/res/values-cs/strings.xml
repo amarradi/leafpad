@@ -220,4 +220,5 @@
     <string name="format_bold">Tučně</string>
     <string name="expand_all">Rozbalit vše</string>
     <string name="collapse_all">Sbalit vše</string>
+    <string name="save_note">Save</string>
 </resources>
