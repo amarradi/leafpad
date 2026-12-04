@@ -619,14 +619,17 @@ public class NoteEditActivity extends AppCompatActivity implements ColorPickerDi
         }
 
         if (current != null && (current.getTitle() == null || current.getTitle().trim().isEmpty())) {
-            DialogHelper.showTitleRequiredDialog(this,  (dialog, which) -> {
-                finish();
-                    });
-            titleEdit.requestFocus();
-            InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
-            if (imm != null) {
-                imm.showSoftInput(titleEdit, InputMethodManager.SHOW_IMPLICIT);
-            }
+            // Titel direkt im Dialog eingeben: dann sofort speichern, ohne zusätzlich
+            // "Änderungen speichern?" zu fragen – der Nutzer hat "Speichern" gewählt.
+            DialogHelper.showTitleRequiredDialog(this,
+                    title -> {
+                        titleEdit.setText(title);
+                        updateNoteFromUI();
+                        shouldPersistOnPause = true;
+                        noteViewModel.persist();
+                        returnResultAndFinish();
+                    },
+                    this::finish);
             return;
         }
 
@@ -669,14 +672,13 @@ public class NoteEditActivity extends AppCompatActivity implements ColorPickerDi
         updateNoteFromUI();
 
         if(current.getTitle() == null || current.getTitle().trim().isEmpty()) {
-            DialogHelper.showTitleRequiredDialog(this, (dialog, which) -> {
-                finish();
-            });
-            titleEdit.requestFocus();
-            InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
-            if (imm != null) {
-                imm.showSoftInput(titleEdit, InputMethodManager.SHOW_IMPLICIT);
-            }
+            // Titel im Dialog eingeben, dann normal weiterspeichern
+            DialogHelper.showTitleRequiredDialog(this,
+                    title -> {
+                        titleEdit.setText(title);
+                        saveNote();
+                    },
+                    this::finish);
             return;
         }
 
