@@ -7,14 +7,20 @@
         • Lesebrille wechselt in die Leseansicht, Stift zurück zum Schreiben
         • Die Formatierungsknöpfe stehen beim Schreiben in derselben Leiste
         • Auch bei langen Notizen bleibt die letzte Zeile sichtbar
+        • Verständliche Symbole für Überschrift, fett, kursiv, unterstrichen und Aufzählung
+
+        Neu: Titel schneller vergeben
+        • Fehlt beim Speichern der Titel, lässt er sich direkt im Hinweis eingeben und die Notiz speichern
+        • Text aus anderen Apps an Leafpad teilen: Titel gleich beim Empfang festlegen, leer lassen ergibt den Standardtitel
 
         Optik
         • Menüs, Seitenleiste und Dialoge in einheitlichen, zum Grün passenden Farben
         • Leiste im Stil von Material 3, hell und dunkel
+        • Schalter "Speichern bestätigen" in der Seitenleiste verständlicher benannt
 
         Sprachen
         • Übersetzungen aktualisiert
     </content>
-    <date>03.12.2026</date>
-    <time>08:40</time>
+    <date>04.12.2026</date>
+    <time>11:37</time>
 </releasenote>

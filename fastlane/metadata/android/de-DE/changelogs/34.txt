@@ -1,6 +1,10 @@
 Leiste im Editor
 • Lesen und Schreiben über eine Leiste am unteren Rand umschalten, kein Knopf verdeckt mehr den Text
-• Brille für die Leseansicht, Stift zum Schreiben, Formatierung in derselben Leiste
+• Brille für die Leseansicht, Stift zum Schreiben, Formatierung mit verständlichen Symbolen in derselben Leiste
+
+Titel schneller vergeben
+• Fehlt der Titel, direkt im Hinweis eingeben und speichern
+• Geteilter Text: Titel gleich beim Empfang festlegen
 
 Optik
 • Menüs, Seitenleiste und Dialoge in einheitlichen Farben passend zum Grün
