@@ -7,7 +7,9 @@
         android:id="@+id/text_licenses"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:lineSpacingMultiplier="1.15"
         android:padding="16dp"
-        android:textSize="14sp" />
+        android:textAppearance="?attr/textAppearanceBodyMedium"
+        android:textColor="?attr/colorOnSurface" />
 
 </ScrollView>
