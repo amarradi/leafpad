@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Eingabefeld im Dialog "Titel erforderlich": Titel direkt eingeben und speichern -->
+<!-- Titelfeld für Dialoge: "Titel erforderlich" und Titel für geteilten Text -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -9,6 +9,7 @@
     android:paddingEnd="24dp">
 
     <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/title_required_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="@string/title_hint">
