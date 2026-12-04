@@ -5,11 +5,18 @@ import android.content.DialogInterface;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.view.Window;
+import android.view.WindowManager;
+import android.view.inputmethod.EditorInfo;
+import android.widget.Button;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
 import androidx.preference.PreferenceManager;
@@ -23,6 +30,7 @@ import com.jaredrummler.android.colorpicker.ColorPickerDialog;
 import java.lang.ref.WeakReference;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.Consumer;
 
 public class DialogHelper {
 
@@ -126,13 +134,62 @@ public class DialogHelper {
                 .show();
     }
 
-    public static void showTitleRequiredDialog(Context context,  DialogInterface.OnClickListener discardListener) {
-        new MaterialAlertDialogBuilder(context)
+    /**
+     * Notizen ohne Titel werden nie gespeichert. Der Dialog bietet deshalb ein Titelfeld:
+     * Titel eingeben und speichern, Notiz verwerfen oder abbrechen und weiter bearbeiten.
+     * "Speichern" ist nur aktiv, solange ein Titel eingegeben ist.
+     */
+    public static void showTitleRequiredDialog(Context context, Consumer<String> onSave, Runnable onDiscard) {
+        View view = LayoutInflater.from(context).inflate(R.layout.dialog_title_required, null);
+        TextInputEditText titleInput = view.findViewById(R.id.title_required_edit);
+
+        AlertDialog dialog = new MaterialAlertDialogBuilder(context)
                 .setTitle(R.string.title_required)
                 .setMessage(R.string.please_enter_a_title)
-                .setPositiveButton(android.R.string.ok, null)
-                .setNegativeButton(R.string.discard, discardListener)
-                .show();
+                .setView(view)
+                .setPositiveButton(R.string.save_note, (d, w) -> onSave.accept(textOf(titleInput)))
+                .setNegativeButton(R.string.discard, (d, w) -> onDiscard.run())
+                .setNeutralButton(R.string.cancel, null)
+                .create();
+
+        // Tastatur gleich mit dem Dialog öffnen
+        Window window = dialog.getWindow();
+        if (window != null) {
+            window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
+        }
+        dialog.show();
+        titleInput.requestFocus();
+
+        Button saveButton = dialog.getButton(DialogInterface.BUTTON_POSITIVE);
+        saveButton.setEnabled(false);
+        titleInput.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                saveButton.setEnabled(!s.toString().trim().isEmpty());
+            }
+        });
+
+        // "Fertig" auf der Tastatur speichert, sofern ein Titel da ist
+        titleInput.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_DONE && saveButton.isEnabled()) {
+                dialog.dismiss();
+                onSave.accept(textOf(titleInput));
+                return true;
+            }
+            return actionId == EditorInfo.IME_ACTION_DONE;
+        });
+    }
+
+    private static String textOf(TextInputEditText input) {
+        return input.getText() != null ? input.getText().toString().trim() : "";
     }
 
     public static void showKeepScreenOnWarningDialog(Context context, OnDialogConfirmedListener listener) {

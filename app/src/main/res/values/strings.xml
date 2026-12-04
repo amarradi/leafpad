@@ -42,6 +42,7 @@
     <string name="unsaved_changes_title">Unsaved changes</string>
     <string name="unsaved_changes_message">Your note has changed. Do you want to save or discard the changes?</string>
     <string name="save_changes">Save Changes</string>
+    <string name="save_note">Save</string>
     <string name="discard">Discard</string>
     <string name="about">About</string>
     <string name="about_the_app">About the App</string>
