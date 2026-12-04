@@ -176,42 +176,33 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/format_heading"
-                    style="@style/Widget.Leafpad.BottomBar.TextButton"
+                    style="@style/Widget.Leafpad.BottomBar.IconButton"
                     android:contentDescription="@string/format_heading"
-                    android:text="H"
-                    android:textStyle="bold"
-                    tools:ignore="HardcodedText" />
+                    app:icon="@drawable/ic_format_heading" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/format_bold"
-                    style="@style/Widget.Leafpad.BottomBar.TextButton"
+                    style="@style/Widget.Leafpad.BottomBar.IconButton"
                     android:contentDescription="@string/format_bold"
-                    android:text="B"
-                    android:textStyle="bold"
-                    tools:ignore="HardcodedText" />
+                    app:icon="@drawable/ic_format_bold" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/format_italic"
-                    style="@style/Widget.Leafpad.BottomBar.TextButton"
+                    style="@style/Widget.Leafpad.BottomBar.IconButton"
                     android:contentDescription="@string/format_italic"
-                    android:text="I"
-                    android:textStyle="italic"
-                    tools:ignore="HardcodedText" />
+                    app:icon="@drawable/ic_format_italic" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/format_underline"
-                    style="@style/Widget.Leafpad.BottomBar.TextButton"
+                    style="@style/Widget.Leafpad.BottomBar.IconButton"
                     android:contentDescription="@string/format_underline"
-                    android:text="U"
-                    tools:ignore="HardcodedText" />
+                    app:icon="@drawable/ic_format_underlined" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/format_bullet"
-                    style="@style/Widget.Leafpad.BottomBar.TextButton"
+                    style="@style/Widget.Leafpad.BottomBar.IconButton"
                     android:contentDescription="@string/format_bullet"
-                    android:text="•"
-                    android:textSize="22sp"
-                    tools:ignore="HardcodedText" />
+                    app:icon="@drawable/ic_format_list_bulleted" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/format_clear"
