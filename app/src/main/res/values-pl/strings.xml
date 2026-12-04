@@ -221,4 +221,6 @@
     <string name="expand_all">Rozwiń wszystko</string>
     <string name="collapse_all">Zwiń wszystko</string>
     <string name="save_note">Save</string>
+    <string name="share_title_dialog_title">Title for the note</string>
+    <string name="share_title_dialog_message">Leave empty to use the default title.</string>
 </resources>
