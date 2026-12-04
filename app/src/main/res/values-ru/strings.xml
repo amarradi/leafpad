@@ -220,4 +220,5 @@
     <string name="format_bold">Жирный</string>
     <string name="expand_all">Развернуть всё</string>
     <string name="collapse_all">Свернуть всё</string>
+    <string name="save_note">Save</string>
 </resources>
