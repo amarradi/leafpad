@@ -43,8 +43,8 @@
     <string name="find_code_on_github_summary">Sie können den Quellcode von Leafpad über das Repository einsehen und überprüfen. Für Änderungswünsche und Fehlermeldungen können Sie gerne ein sogenanntes Issue öffnen.</string>
     <string name="title_licence">Lizenzen</string>
     <string name="licence">Open source Lizenzen</string>
-    <string name="notification_of_change">Benachrichtigung bei Änderungen</string>
-    <string name="notification_of_change_description">Über Änderungen in Notizen benachrichtigen</string>
+    <string name="notification_of_change">Speichern bestätigen</string>
+    <string name="notification_of_change_description">Beim Verlassen einer Notiz fragen, ob Änderungen gespeichert werden</string>
     <string name="unsaved_changes_title">Ungespeicherte Änderungen</string>
     <string name="unsaved_changes_message">Ihre Notiz hat sich geändert. Möchten Sie die Änderungen speichern oder verwerfen?</string>
     <string name="discard">Verwerfen</string>
