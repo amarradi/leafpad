@@ -101,8 +101,8 @@
     <string name="search_hint">Czego szukasz?</string>
     <string name="discard">Porzuć</string>
     <string name="startIconDescription">Pole wyszukiwania</string>
-    <string name="notification_of_change_description">Powiadom o zmianach w notatkach</string>
-    <string name="notification_of_change">Powiadomienie o zmianach</string>
+    <string name="notification_of_change_description">Powiadom o zmianach w notatkach</string>
+    <string name="notification_of_change">Powiadomienie o zmianach</string>
     <string name="not_initialized">Leafpad nie został jeszcze zainicjowany!</string>
     <string name="unsaved_changes_message">Twoja notatka została zmieniona. Zapisać czy porzucić zmiany?</string>
     <string name="unsaved_changes_title">Niezapisane zmiany</string>
