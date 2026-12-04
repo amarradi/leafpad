@@ -1,6 +1,10 @@
 Editor bar
 • Switch between reading and writing from a bar at the bottom, no button covers your text anymore
-• Glasses for read mode, pen for writing, formatting buttons in the same bar
+• Glasses for read mode, pen for writing, formatting with clear icons in the same bar
+
+Add titles faster
+• Missing title? Enter it right in the prompt and save
+• Shared text: set a title as soon as it arrives
 
 Look
 • Menus, sidebar and dialogs in consistent colors that match the green theme
