@@ -44,6 +44,14 @@ Leafpad is a simple notebook. Write, edit and organize your notes – offline, w
 
 Leafpad is free and open source software.
 
+## Screenshots
+
+| Notes | Grid view | Read mode | Edit mode |
+|:---:|:---:|:---:|:---:|
+| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="200" alt="Note list"/> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="200" alt="Grid view"/> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="200" alt="Read mode"/> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="200" alt="Edit mode with formatting bar"/> |
+| **Menu & settings** | **Categories** | **Hidden notes** | **Dark theme** |
+| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="200" alt="Menu and settings"/> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" width="200" alt="Manage categories"/> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/7.png" width="200" alt="Hidden notes"/> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/8.png" width="200" alt="Dark theme"/> |
+
 ## Translation
 Help translate at <a href='https://hosted.weblate.org/engage/leafpad/'>Weblate</a>
 
@@ -51,13 +59,23 @@ Help translate at <a href='https://hosted.weblate.org/engage/leafpad/'>Weblate</
 <img height="200" src="https://hosted.weblate.org/widget/leafpad/leafpad/open-graph.png" alt="Übersetzungsstatus" />
 </a>
 
-## Bugs or feature
-If you have found a bug or are missing a function, you can simply open a new issue on GitHub.
-
-<a href='https://github.com/amarradi/leafpad/issues/'>Post a GitHub Issue</a>
-
 ## Contributing
-If you want to contribute leafpad you can read <a href='https://github.com/amarradi/leafpad/blob/development/CONTRIBUTING.md'>Contribute</a> and start.
+
+Leafpad is written in Java, follows the MVVM pattern and uses Material 3 components. Minimum version is Android 7.1 (API 25).
+
+```bash
+./gradlew assembleDebug   # build a debug APK
+./gradlew lint            # run Android Lint
+./gradlew build           # everything, including lint and the release APK
+```
+
+Development happens on the `development` branch. Please create your branch from it and open pull requests against it.
+
+The texts and screenshots for Google Play and F-Droid are in
+[`fastlane/metadata/android`](fastlane/metadata/android). Translations of the app itself are done on [Weblate](https://hosted.weblate.org/engage/leafpad/), not in pull requests.
+
+Found a bug or have an idea? Feel free to open an [issue](https://github.com/amarradi/leafpad/issues)
+or send a pull request. Guidelines for code style and pull requests are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Support for leafpad
 If you would like to support the work on leafpad, you are welcome to do so
@@ -82,15 +100,54 @@ Bitcoin (BTC): bc1qqpra3mk4zeufzwf6y6gpeaeaqsl3lp9fjfhjgx
 
 Ethereum (ETH): 0x6071755459d98cAB41826656719Ae4707e5Dd000 
 
-Stellst Lumen (XLM): GAN7UENINMC65PZBA5R5UV7TBZEWJWBG5OP34RI2FVTSUNTVALQTQQQE
+Stellar Lumens (XLM): GAN7UENINMC65PZBA5R5UV7TBZEWJWBG5OP34RI2FVTSUNTVALQTQQQE
 
 Memo ID: 2755499291 
 
 ## Thanks
-Many thanks for the ork for the leafpadproject goes to <a href='https://github.com/stdx'>@stdx</a>, <a href=https://github.com/sealor>@sealor</a>, <a href='https://github.com/alejandromartincarrera'>@alejandromartincarrera</a>, Manuel, Emil, Falk, Stephanie and many others
+Many thanks for the work on the Leafpad project go to <a href='https://github.com/stdx'>@stdx</a>, <a href='https://github.com/sealor'>@sealor</a>, <a href='https://github.com/alejandromartincarrera'>@alejandromartincarrera</a>, <a href='https://github.com/Swapnilpatil03'>@Swapnilpatil03</a>, Manuel, Emil, Falk, Stephanie and many others.
 
 ### Thanks for the translations
-**Albanian**: Besnik Bleta(@Besnik_b); **Arabic**: Asaad Zein(@asaadzx); **Catalan**: Adolfo Jayme Barrientos(@Fito), Toni Gurguí(@tgurgui); **Chinese (Simplified Han script)**: 雲の中を漂う船(@KumoNoFune), imcc(@imcc); **Chinese (Traditional Han script)**: imcc(@imcc); **Czech**: MessingWithComputers(@MessingWithComputers); **Danish**: Isak(@Isak); **Dutch**: Bert Aarts(@OSSRocks); **English**: Yurt Page(@yurtpage), zergio inzunza(@n1kf4m3l), Santiago Centeno(@Java16); **Estonian**: Priit Jõerüüt(@jrthwlate); **French**: Leonart(@Leonart), Omgeta(@Omgeta), michte(@michte), David D.(@Dadu042); **German**: Blubberland(@Blubberland), Maximilian Hüttner(@MaxHue); **Gothic**: Roel v(@Hrothilas); **Greek**: Jim Kats(@jimkats1); **Hindi**: Harshit Sethi(@hstsethi); **Hindi (Latin script)**: Saurmanđal(@Saurmandal); **Indonesian**: Arif Budiman(@arifpedia), toposets(@toposets), Reza Almanda(@rezaalmanda), Antx(@antx); **Italian**: pastic cerre(@pasti), Akiakizero(@Akiakizero), Davide Secco(@davidesecco); **Polish**: Matthaiks(@Kityn), Krzysztof Kolumb(@Kolumb76), Eryk Michalak(@gnu-ewm), OskarO 140(@oskarek.o140); **Portuguese**: Lucas Alves Rego(@devlulcas), Ettlu selva rula(@Ttormor); **Russian**: Kirill Isakov(@crowbar), Yurt Page(@yurtpage), vanapro1(@vanapro1), Sotski Eugene(@jekakmail), MrSliv69(@MrSliv69), Steven Barash(@stevenbarash), Rachel Podya(@homicide@disroot.org), SnIPeRSnIPeR(@SnIPeRSnIPeR), Santiago Centeno(@Java16); **Serbian**: Nbjs(@nbjs); **Spanish**: Sofia Gutierrez(@SofiaIrina9), Zarahi Ander(@TradZarahi), Francisco Serrador(@fserrador), Santiago Centeno(@Java16), LittleWorm(@LittlerWorm), Marco(@Megido), Jose David M(@jposada202020@gmail.com), Francisco Gabriel Chardin(@FranChardin), Leopoldo Antonio Motto Murua(@leomotto), Abraham Mendoza(@1Alide1), zergio inzunza(@n1kf4m3l); **Swedish**: Luna Jernberg(@bittin)  **Tamil**: தமிழ்நேரம்(@TamilNeram), Kolappan N(@kolappan); **Ukrainian**: Максим Горпиніч(@Maksim2005UKR), Stepan Andriiovych(@Stepan); **Uzbek**: VoxB4(@voxb4)
+Leafpad is translated by volunteers on [Weblate](https://hosted.weblate.org/engage/leafpad/). Thank you all!
+
+| Language | Translators |
+|---|---|
+| Albanian | Besnik Bleta (@Besnik_b) |
+| Arabic | Asaad Zein (@asaadzx), AhmedAwad, AbdoAlrahman Faiad |
+| Arabic (Egypt) | Gamal Elshaheed (@said12356) |
+| Belarusian | Міхаіл Каралевіч |
+| Catalan | Adolfo Jayme Barrientos (@Fito), Toni Gurguí (@tgurgui), Pere Marco Garcia |
+| Chinese (Simplified) | 雲の中を漂う船 (@KumoNoFune), imcc (@imcc), qazmko1029 (@qazmko1029), reducedradius |
+| Chinese (Traditional) | imcc (@imcc) |
+| Czech | MessingWithComputers (@MessingWithComputers), GoodMirek (@GoodMirek) |
+| Danish | Isak (@Isak) |
+| Dutch | Bert Aarts (@OSSRocks), CouldBeMathijs |
+| English | Yurt Page (@yurtpage), zergio inzunza (@n1kf4m3l), Santiago Centeno (@Java16) |
+| English (Middle) | ake m |
+| Estonian | Priit Jõerüüt (@jrthwlate) |
+| Finnish | Random, John Doe |
+| French | Leonart (@Leonart), Omgeta (@Omgeta), michte (@michte), David D. (@Dadu042), Ludovic Pagès, Ciel, Sevect (@Sevect), Nioh, Eliaz Chalo (eliman), Igor Condolo |
+| German | Blubberland (@Blubberland), Maximilian Hüttner (@MaxHue), David Hermann (@theumis) |
+| Gothic | Roel v (@Hrothilas) |
+| Greek | Jim Kats (@jimkats1) |
+| Hindi | Harshit Sethi (@hstsethi) |
+| Hindi (Latin script) | Saurmanđal (@Saurmandal), Aryan Soni |
+| Hungarian | Romhányi-Kakucska Viktor |
+| Indonesian | Arif Budiman (@arifpedia), toposets (@toposets), Reza Almanda (@rezaalmanda), Antx (@antx) |
+| Italian | pastic cerre (@pasti), Akiakizero (@Akiakizero), Davide Secco (@davidesecco) |
+| Norwegian Bokmål | kobyon |
+| Polish | Matthaiks (@Kityn), Krzysztof Kolumb (@Kolumb76), Eryk Michalak (@gnu-ewm), OskarO 140 (@oskarek.o140) |
+| Portuguese | Lucas Alves Rego (@devlulcas), Ettlu selva rula (@Ttormor), Edson Wolf |
+| Portuguese (Brazil) | Adriano Camilo, Douglas Eduardo Reis Silva, araujoviana |
+| Portuguese (Portugal) | António Oliveira |
+| Russian | Kirill Isakov (@crowbar), Yurt Page (@yurtpage), vanapro1 (@vanapro1), Sotski Eugene (@jekakmail), MrSliv69 (@MrSliv69), Steven Barash (@stevenbarash), Rachel Podya, SnIPeRSnIPeR (@SnIPeRSnIPeR), Santiago Centeno (@Java16), Andrei Stepanov, Podovan ibn Aahz, Алексей Корн (@korn3r), Богдан Крюков (Cubey) |
+| Serbian | Nbjs (@nbjs) |
+| Spanish | Sofia Gutierrez (@SofiaIrina9), Zarahi Ander (@TradZarahi), Francisco Serrador (@fserrador), Santiago Centeno (@Java16), LittleWorm (@LittlerWorm), Marco (@Megido), Jose David M, Francisco Gabriel Chardin (@FranChardin), Leopoldo Antonio Motto Murua (@leomotto), Abraham Mendoza (@1Alide1), zergio inzunza (@n1kf4m3l), gallegonovato, Lucas Vieites, lebxr, Libre, Marco Moreno, Sergio Souto Mourelle |
+| Swedish | Luna Jernberg (@bittin), Daniel Wiik |
+| Tamil | தமிழ்நேரம் (@TamilNeram), Kolappan N (@kolappan) |
+| Turkish | BALITORIUS (@BALITORIUS), s8ni type, Wrapty, 19atlas, Alper Parlak |
+| Ukrainian | Максим Горпиніч (@Maksim2005UKR), Stepan Andriiovych (@Stepan) |
+| Uzbek | VoxB4 (@voxb4) |
 
 ### First version of leafpad
 _Many thanks to Dominik Schmidt for providing the initial source code in 2017._
