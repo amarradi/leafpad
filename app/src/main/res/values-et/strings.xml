@@ -72,13 +72,13 @@
     <string name="note_shared">Märge on jagatud</string>
     <string name="theme_preference">Kujundus</string>
     <string name="created_txt">loodud</string>
-    <string name="notification_of_change_description">Teavita märkmete muudatustest</string>
+    <string name="notification_of_change_description">Märkme vaatest lahkumisel küsi, kas peaks muudatused salvestama</string>
     <string name="cancel">Katkesta</string>
     <string name="action_remove">Eemalda märge</string>
     <string name="licence">Avatud lähtekoodiga tarkvara litsentsid</string>
     <string name="title_required">Pealkiri on nõutav</string>
     <string name="keep_screen_on_summary">Takista Leafpadi kasutamise ajal ekraani väljalülitamist</string>
-    <string name="notification_of_change">Teavitus muudatustest</string>
+    <string name="notification_of_change">Küsi enne salvestamist</string>
     <string name="edited_text">Muudetud</string>
     <string name="not_initialized">Leafpad on veel valmendamata!</string>
     <string name="body_hint">Märge</string>
@@ -216,7 +216,7 @@
     <string name="format_bold">Paks kiri</string>
     <string name="expand_all">Laienda kõik</string>
     <string name="collapse_all">Ahenda kõik</string>
-    <string name="save_note">Save</string>
-    <string name="share_title_dialog_title">Title for the note</string>
-    <string name="share_title_dialog_message">Leave empty to use the default title.</string>
+    <string name="save_note">Salvesta</string>
+    <string name="share_title_dialog_title">Märkme pealkiri</string>
+    <string name="share_title_dialog_message">Vaikimisi pealkirja kasutamiseks jäta tühjaks.</string>
 </resources>
