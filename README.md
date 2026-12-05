@@ -59,13 +59,23 @@ Help translate at <a href='https://hosted.weblate.org/engage/leafpad/'>Weblate</
 <img height="200" src="https://hosted.weblate.org/widget/leafpad/leafpad/open-graph.png" alt="Übersetzungsstatus" />
 </a>
 
-## Bugs or feature requests
-If you have found a bug or are missing a function, you can simply open a new issue on GitHub.
-
-<a href='https://github.com/amarradi/leafpad/issues/'>Post a GitHub Issue</a>
-
 ## Contributing
-If you want to contribute to Leafpad, read <a href='https://github.com/amarradi/leafpad/blob/development/CONTRIBUTING.md'>CONTRIBUTING.md</a> and get started.
+
+Leafpad is written in Java, follows the MVVM pattern and uses Material 3 components. Minimum version is Android 7.1 (API 25).
+
+```bash
+./gradlew assembleDebug   # build a debug APK
+./gradlew lint            # run Android Lint
+./gradlew build           # everything, including lint and the release APK
+```
+
+Development happens on the `development` branch. Please create your branch from it and open pull requests against it.
+
+The texts and screenshots for Google Play and F-Droid are in
+[`fastlane/metadata/android`](fastlane/metadata/android). Translations of the app itself are done on [Weblate](https://hosted.weblate.org/engage/leafpad/), not in pull requests.
+
+Found a bug or have an idea? Feel free to open an [issue](https://github.com/amarradi/leafpad/issues)
+or send a pull request. Guidelines for code style and pull requests are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Support for leafpad
 If you would like to support the work on leafpad, you are welcome to do so
