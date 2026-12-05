@@ -1,0 +1,19 @@
+Postranní lišta
+• Všechny nastavení, přepnutí seznam/mřížka, verze aplikace
+
+Formátování a čtecí režim
+• Nadpisy, odrážkové seznamy, tučné, kurzíva, podtrženě
+• Poznámky se otevřou formátované, klepněte na "Upravit" pro jejich změnu
+
+Poznámky
+• Připněte libovolný počet poznámek
+• Rozbalte nebo sbalte všechny poznámky
+
+Kategorie
+• Kategorie vytvořeny z poznámky jsou vybrány a seřazeny jako první
+• Zachovány při skrytí poznámky nebo obnovení ze zálohy
+
+Opravy
+• Oprava chyb
+
+Překlady aktualizovány
