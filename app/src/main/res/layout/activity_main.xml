@@ -34,18 +34,18 @@
             android:id="@+id/note_area"
             layout="@layout/content_main" />
 
+        <!-- Nicht an note_area verankern (layout_anchor): Der Anker wird bei jedem
+             Layout der Liste neu berechnet, auf manchen Geräten (Android 10) flackert
+             der Button dann und reagiert nicht auf Klicks. Feste Position wie im Editor. -->
         <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
             android:id="@+id/fab_action_add"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
             android:layout_margin="@dimen/fab_margin"
-            android:clickable="true"
             android:contentDescription="@string/contentDescription"
-            android:focusable="true"
             android:text="@string/action_fab_note"
-            app:icon="@drawable/btn_add_note"
-            app:layout_anchor="@id/note_area"
-            app:layout_anchorGravity="bottom|right|end" />
+            app:icon="@drawable/btn_add_note" />
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
