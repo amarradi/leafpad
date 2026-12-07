@@ -138,7 +138,7 @@
     <string name="title_required">Title required</string>
     <string name="country_title_arabic">Arabic</string>
     <string name="keep_screen_on_summary">Prevent the screen from turning off while using Leafpad</string>
-    <string name="category_already_exists">Category allready exists</string>
+    <string name="category_already_exists">Category already exists</string>
     <string name="notification_of_change">Notification of changes</string>
     <string name="edited_text">Edited at</string>
     <string name="not_initialized">Leafpad not initialized yet!</string>
