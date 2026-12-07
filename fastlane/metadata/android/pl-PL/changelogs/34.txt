@@ -1,12 +1,15 @@
 Pasek edycji
-• Przełączanie między trybem czytania a pisania za pomocą paska u dołu ekranu – żaden przycisk nie zasłania już tekstu.
-• Ikona okularów trybu czytania, pióro trybu pisania oraz ikony formatowania w jednym pasku.
+• Przełączanie między trybem czytania a pisania paskiem u dołu – przyciski nie zasłaniają już tekstu.
+• Ikona okularów dla trybu czytania, ikona pióra dla trybu pisania; opcje formatowania na tym samym pasku.
 
 Szybsze dodawanie tytułów
-• Brak tytułu? Wpisz go bezpośrednio w polu tekstowym.
-• Udostępniony tekst: nadaj mu tytuł po otrzymaniu.
+• Brakuje tytułu? Wpisz go bezpośrednio w polu wprowadzania treści.
+• Udostępniony tekst: nadaj mu tytuł od razu po otrzymaniu.
 
-Wygląd
-• Menu, pasek boczny i okna w spójnej kolorystyce, dopasowanej do zielonego motywu.
+Wygląd i poprawki
+• Zielony motyw dostępny również w Androidach 7.1–14.
+• Przycisk dodawania nie migocze już w Androidziw 10.
+• Poprawiono angielskie teksty.
+• Usunięto uprawnienie (WAKE_LOCK).
 
-Zaktualizowano tłumaczenia
+Zaktualizowano tłumaczenia.
