@@ -70,13 +70,13 @@
     <string name="note_shared">笔记已分享</string>
     <string name="theme_preference">主题</string>
     <string name="created_txt">创建于</string>
-    <string name="notification_of_change_description">关于笔记变更的提示</string>
+    <string name="notification_of_change_description">离开笔记时询问是否保存更改</string>
     <string name="cancel">取消</string>
     <string name="action_remove">移除笔记</string>
     <string name="licence">开放源代码许可</string>
     <string name="title_required">标题必填</string>
     <string name="keep_screen_on_summary">在使用 Leafpad 时阻止屏幕关闭</string>
-    <string name="notification_of_change">变更提示</string>
+    <string name="notification_of_change">保存前询问</string>
     <string name="edited_text">编辑于</string>
     <string name="not_initialized">Leafpad 还未初始化！</string>
     <string name="body_hint">笔记</string>
@@ -214,7 +214,7 @@
     <string name="format_bold">粗体</string>
     <string name="expand_all">展开所有</string>
     <string name="collapse_all">折叠所有</string>
-    <string name="save_note">Save</string>
-    <string name="share_title_dialog_title">Title for the note</string>
-    <string name="share_title_dialog_message">Leave empty to use the default title.</string>
+    <string name="save_note">保存</string>
+    <string name="share_title_dialog_title">笔记标题</string>
+    <string name="share_title_dialog_message">留空将使用默认标题。</string>
 </resources>
