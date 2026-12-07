@@ -17,10 +17,15 @@
         • Menüs, Seitenleiste und Dialoge in einheitlichen, zum Grün passenden Farben
         • Leiste im Stil von Material 3, hell und dunkel
         • Schalter "Speichern bestätigen" in der Seitenleiste verständlicher benannt
+        • Grünes Design jetzt auch unter Android 7.1 bis 14, dort waren Knopf und Karten bisher lila
+
+        Fehlerbehebungen
+        • Der Knopf "notieren" flackert unter Android 10 nicht mehr und reagiert zuverlässig
+        • Englische Texte: veraltete Fassungen entfernt, jetzt gelten überall die korrigierten Texte
 
         Sprachen
         • Übersetzungen aktualisiert
     </content>
-    <date>04.12.2026</date>
-    <time>11:37</time>
+    <date>07.12.2026</date>
+    <time>10:15</time>
 </releasenote>
