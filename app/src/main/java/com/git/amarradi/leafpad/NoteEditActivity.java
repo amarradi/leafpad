@@ -746,10 +746,9 @@ public class NoteEditActivity extends AppCompatActivity implements ColorPickerDi
     @Override
     protected void onResume() {
         super.onResume();
+        // FLAG_KEEP_SCREEN_ON hält den Bildschirm an, solange der Editor sichtbar ist.
+        // Ein zusätzlicher Wakelock ist dafür nicht nötig.
         Leafpad.applyKeepScreenOnFlag(this);
-        if (Leafpad.isKeepScreenOnEnabled(this)) {
-            Leafpad.enableWakeLock(this);
-        }
     }
 
     private void setResultWithCurrentNote(boolean isNew) {
@@ -770,7 +769,6 @@ public class NoteEditActivity extends AppCompatActivity implements ColorPickerDi
     protected void onPause() {
         super.onPause();
         Leafpad.clearKeepScreenOnFlag(this);
-        Leafpad.disableWakeLock();
        // getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         Note current = noteViewModel.getSelectedNote().getValue();
 

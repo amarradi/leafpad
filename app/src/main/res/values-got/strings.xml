@@ -182,7 +182,7 @@
     <string name="manage_categories">Manage categories</string>
     <string name="manage_categories_summary">Create, edit, and delete</string>
     <string name="error">error</string>
-    <string name="category_already_exists">Category allready exists</string>
+    <string name="category_already_exists">Category already exists</string>
     <string name="database_error">database error</string>
     <string name="open_source_licenses">Open source licenses</string>
     <string name="error_loading_licenses">Error loading licenses</string>
