@@ -7,8 +7,9 @@ Add titles faster
 • Shared text: set a title as soon as it arrives
 
 Look and fixes
-• Consistent colors matching the green theme, now also on Android 7.1 to 14
+• Green theme now also on Android 7.1 to 14
 • The add button no longer flickers on Android 10
 • Corrected English texts
+• One permission fewer (WAKE_LOCK)
 
 Translations updated

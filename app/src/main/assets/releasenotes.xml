@@ -23,6 +23,9 @@
         • Der Knopf "notieren" flackert unter Android 10 nicht mehr und reagiert zuverlässig
         • Englische Texte: veraltete Fassungen entfernt, jetzt gelten überall die korrigierten Texte
 
+        Datenschutz
+        • "Bildschirm anlassen" kommt ohne eigene Berechtigung aus, Leafpad braucht die Berechtigung zum Wachhalten des Geräts (WAKE_LOCK) nicht mehr
+
         Sprachen
         • Übersetzungen aktualisiert
     </content>
