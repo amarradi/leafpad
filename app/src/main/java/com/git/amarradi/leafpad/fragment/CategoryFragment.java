@@ -269,24 +269,8 @@ public class CategoryFragment extends Fragment implements ColorPickerDialogListe
                                     && getMode() == MODE_PICK_FOR_NOTE && insert.id > 0) {
                                 // Aus der Notiz heraus angelegt: gleich auswählen und oben zeigen
                                 adapter.selectAndPin(insert.id);
-                            } else if (result == CategoryRepository.WriteResult.DUPLICATE) {
-                                DialogHelper.showInfoDialog(
-                                        requireContext(),
-                                        getString(R.string.error),
-                                        getString(R.string.category_already_exists)
-                                );
-                            } else if (result == CategoryRepository.WriteResult.EMPTY_NAME) {
-                                DialogHelper.showInfoDialog(
-                                        requireContext(),
-                                        getString(R.string.error),
-                                        getString(R.string.category_name_required)
-                                );
-                            } else if (result == CategoryRepository.WriteResult.DB_ERROR) {
-                                DialogHelper.showInfoDialog(
-                                        requireContext(),
-                                        getString(R.string.error),
-                                        getString(R.string.database_error_log)
-                                );
+                            } else {
+                                showWriteError(result);
                             }
                         })
         );
@@ -347,6 +331,17 @@ public class CategoryFragment extends Fragment implements ColorPickerDialogListe
     }
 
 
+    /** Fehlermeldung zum Ergebnis von Anlegen/Bearbeiten; bei OK passiert nichts. */
+    private void showWriteError(CategoryRepository.WriteResult result) {
+        if (result == CategoryRepository.WriteResult.DUPLICATE) {
+            DialogHelper.showErrorDialog(requireContext(), R.string.category_already_exists);
+        } else if (result == CategoryRepository.WriteResult.EMPTY_NAME) {
+            DialogHelper.showErrorDialog(requireContext(), R.string.category_name_required);
+        } else if (result == CategoryRepository.WriteResult.DB_ERROR) {
+            DialogHelper.showErrorDialog(requireContext(), R.string.database_error_log);
+        }
+    }
+
     private void showEditCategoryDialog(CategoryEntity category) {
         DialogHelper.showCategoryAddOrEditDialog(
                 this,
@@ -357,28 +352,8 @@ public class CategoryFragment extends Fragment implements ColorPickerDialogListe
                 (name, colorHex) -> categoryViewModel
                         .updateCategory(category, name, colorHex)
                         .observe(getViewLifecycleOwner(), result -> {
-                            // Optional: Feedback anzeigen
-                            // (Strings musst du ggf. anlegen/verwenden)
-                            if (result == CategoryRepository.WriteResult.DUPLICATE) {
-                                DialogHelper.showInfoDialog(
-                                        requireContext(),
-                                        getString(R.string.error),
-                                        getString(R.string.category_already_exists)
-                                );
-                            } else if (result == CategoryRepository.WriteResult.EMPTY_NAME) {
-                                DialogHelper.showInfoDialog(
-                                        requireContext(),
-                                        getString(R.string.error),
-                                        getString(R.string.category_name_required)
-                                );
-                            } else if (result == CategoryRepository.WriteResult.DB_ERROR) {
-                                DialogHelper.showInfoDialog(
-                                        requireContext(),
-                                        getString(R.string.error),
-                                        getString(R.string.database_error_log)
-                                );
-                            }
-                            // OK -> Dialog schließt ohnehin (DialogHelper macht das typischerweise)
+                            // OK -> Dialog schließt ohnehin
+                            showWriteError(result);
                         })
         );
     }
