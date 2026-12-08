@@ -221,7 +221,7 @@
     <string name="expand_all">Rozbalit vše</string>
     <string name="collapse_all">Sbalit vše</string>
     <string name="save_note">Uložit</string>
-    <string name="share_title_dialog_title">Title for the note</string>
+    <string name="share_title_dialog_title">Název pro poznámku</string>
     <string name="share_title_dialog_message">Zanechte prázdné pro použití výchozího názvu.</string>
     <string name="toast_note_hidden">Poznámka skryta</string>
     <string name="toast_note_visible">Poznámku lze vidět</string>
