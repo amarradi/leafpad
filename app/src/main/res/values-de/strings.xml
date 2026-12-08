@@ -34,6 +34,7 @@
     <string name="tell_about">Was ich über Leafpad erzählen möchte</string>
     <string name="version">Version</string>
     <string name="change">Version</string>
+    <string name="changelog_of">Changelog von %s</string>
     <string name="what_is_leafpad">Leafpad ist eine einfache App zum Schreiben von Notizen. Mit dieser App kann man auf seinem Telefon Noitzen erstellen, bearbeiten, versenden oder löschen.</string>
     <string name="leafpad_work">Leafpad speichert alle Daten lokal auf deinem Smartphone. Die Notizen oder die Metadaten wie Datum und Uhrzeit werden in keiner Cloud abgelegt und mit niemandem geteilt. Es wird auch keine Textanalyse durchgeführt. Die Notizen gehören dir. Du entscheidest, was du damit machst.</string>
     <string name="rev20_12">Vor dem Thron aber sah ich die Toten stehen, vom Größten bis zum Kleinsten. Es wurden Bücher aufgeschlagen, in denen alle Taten aufgeschrieben sind, und dann noch ein anderes Buch: das Buch des Lebens. Anschließend wurde Gericht über die Toten gehalten. Jeder bekam das Urteil, das seinen Taten entsprach. Offenbarung des Johannes 20 Vers 12</string>
@@ -208,6 +209,10 @@
     <string name="action_pin_note">Notiz anheften</string>
     <string name="action_unpin_note">Notiz lösen</string>
     <string name="pinned_note_description">Diese Notiz ist angeheftet</string>
+    <string name="toast_note_pinned">Notiz angeheftet</string>
+    <string name="toast_note_unpinned">Notiz gelöst</string>
+    <string name="toast_note_hidden">Notiz versteckt</string>
+    <string name="toast_note_visible">Notiz sichtbar</string>
     <string name="drawer_open">Navigation öffnen</string>
     <string name="drawer_rate">App bewerten</string>
     <string name="drawer_github">Quellcode auf GitHub</string>

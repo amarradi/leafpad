@@ -531,6 +531,11 @@ public class NoteEditActivity extends AppCompatActivity implements ColorPickerDi
             MenuItem hideItem = menu.findItem(R.id.action_hide);
             hideItem.setChecked(current.isHide());
             hideItem.setIcon(current.isHide() ? R.drawable.btn_hide : R.drawable.btn_show);
+
+            // Pin: hell (Umriss) = nicht angepinnt, ausgefüllt = angepinnt
+            MenuItem pinItem = menu.findItem(R.id.action_pin);
+            pinItem.setIcon(current.isPinned() ? R.drawable.btn_pin_filled : R.drawable.btn_pin);
+            pinItem.setTitle(current.isPinned() ? R.string.action_unpin_note : R.string.action_pin_note);
         }
         return true;
     }
@@ -542,12 +547,22 @@ public class NoteEditActivity extends AppCompatActivity implements ColorPickerDi
 
         switch (id) {
 
+            case R.id.action_pin: {
+                Note current = noteViewModel.getSelectedNote().getValue();
+                if (current != null) {
+                    current.setPinned(!current.isPinned());
+                    noteViewModel.updateModificationState();
+                    DialogHelper.showNotePinnedToast(this, current.isPinned());
+                }
+                invalidateOptionsMenu();
+                return true;
+            }
             case R.id.action_hide: {
                 Note current = noteViewModel.getSelectedNote().getValue();
                 if (current != null) {
                     current.setHide(!item.isChecked());
                     noteViewModel.updateModificationState();
-
+                    DialogHelper.showNoteHiddenToast(this, current.isHide());
                 }
                 invalidateOptionsMenu();
                 return true;

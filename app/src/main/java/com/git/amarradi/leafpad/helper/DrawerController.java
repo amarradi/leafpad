@@ -219,11 +219,11 @@ public class DrawerController {
                 header.getPaddingRight(), header.getPaddingBottom());
     }
 
-    /** Unterster Eintrag: "Version 1.25" aus der Build-Konfiguration. */
+    /** Unterster Eintrag: "Changelog von 1.25" aus der Build-Konfiguration. */
     private void setupVersionFooter() {
         MenuItem item = navigationView.getMenu().findItem(R.id.nav_version);
         if (item != null) {
-            item.setTitle(activity.getString(R.string.version) + " " + BuildConfig.VERSION_NAME);
+            item.setTitle(activity.getString(R.string.changelog_of, BuildConfig.VERSION_NAME));
         }
     }
 
@@ -231,9 +231,7 @@ public class DrawerController {
     private void showReleaseNotes() {
         ReleaseNote note = ReleaseNoteHelper.loadReleaseNote(activity);
         if (note == null) return;
-        // Einrückung wird bereits im ReleaseNoteHelper entfernt
-        String message = note.getContent() + "\n\n" + note.getDate();
-        DialogHelper.showInfoDialog(activity, note.getTitle(), message);
+        DialogHelper.showReleaseNotesDialog(activity, note);
     }
 
     private void close() {
@@ -350,9 +348,9 @@ public class DrawerController {
      */
     private void showResult(Context appContext, String message) {
         if (!activity.isFinishing() && !activity.isDestroyed()) {
-            NotificationHelper.showSnackbar(snackbarAnchor, message);
+            DialogHelper.showSnackbar(snackbarAnchor, message);
         } else {
-            Toast.makeText(appContext, message, Toast.LENGTH_LONG).show();
+            DialogHelper.showLongToast(appContext, message);
         }
     }
 

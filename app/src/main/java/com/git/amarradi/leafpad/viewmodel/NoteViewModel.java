@@ -252,12 +252,14 @@ public class NoteViewModel extends AndroidViewModel {
         boolean titleDiff = !currentTitle.equals(originalTitle);
         boolean bodyDiff = !currentBody.equals(originalBody);
         boolean hideDiff = current.isHide() != original.isHide();
+        boolean pinDiff = current.isPinned() != original.isPinned();
         boolean catsDiff = !sameIds(origCats, currCats);
         if (BuildConfig.DEBUG) {
             android.util.Log.d("UNSAVED_CHECK",
                     "titleDiff=" + titleDiff +
                             " bodyDiff=" + bodyDiff +
                             " hideDiff=" + hideDiff +
+                            " pinDiff=" + pinDiff +
                             " catsDiff=" + catsDiff +
                             " origCats=" + origCats +
                             " currCats=" + currCats +
@@ -265,7 +267,7 @@ public class NoteViewModel extends AndroidViewModel {
                             " originalTitle='" + originalTitle + "'");
         }
 
-        return titleDiff || bodyDiff || hideDiff || catsDiff;
+        return titleDiff || bodyDiff || hideDiff || pinDiff || catsDiff;
     }
     public NoteViewModel(@NonNull Application application) {
         super(application);

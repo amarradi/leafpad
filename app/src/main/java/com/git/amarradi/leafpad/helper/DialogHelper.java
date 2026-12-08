@@ -13,9 +13,11 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
@@ -23,7 +25,9 @@ import androidx.preference.PreferenceManager;
 
 import com.git.amarradi.leafpad.Leafpad;
 import com.git.amarradi.leafpad.R;
+import com.git.amarradi.leafpad.model.ReleaseNote;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.jaredrummler.android.colorpicker.ColorPickerDialog;
@@ -33,7 +37,42 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Consumer;
 
+/**
+ * Zentrale Stelle für alle Rückmeldungen an den Nutzer: Dialoge, Toasts und Snackbars.
+ */
 public class DialogHelper {
+
+    // ------------------------------------------------------------------
+    // Toasts & Snackbars
+    // ------------------------------------------------------------------
+
+    public static void showToast(@NonNull Context context, @StringRes int messageRes) {
+        Toast.makeText(context, messageRes, Toast.LENGTH_SHORT).show();
+    }
+
+    public static void showLongToast(@NonNull Context context, @NonNull String message) {
+        Toast.makeText(context, message, Toast.LENGTH_LONG).show();
+    }
+
+    /** Rückmeldung nach Anpinnen/Lösen im Editor. */
+    public static void showNotePinnedToast(@NonNull Context context, boolean pinned) {
+        showToast(context, pinned ? R.string.toast_note_pinned : R.string.toast_note_unpinned);
+    }
+
+    /** Rückmeldung nach Verstecken/Sichtbarmachen im Editor. */
+    public static void showNoteHiddenToast(@NonNull Context context, boolean hidden) {
+        showToast(context, hidden ? R.string.toast_note_hidden : R.string.toast_note_visible);
+    }
+
+    public static void showSnackbar(@Nullable View anchor, @NonNull String message) {
+        if (anchor != null) {
+            Snackbar.make(anchor, message, Snackbar.LENGTH_SHORT).show();
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // Dialoge
+    // ------------------------------------------------------------------
 
     public static void showInfoDialog(@NonNull Context context,
                                       @NonNull String title,
@@ -44,6 +83,17 @@ public class DialogHelper {
                 .setMessage(message)
                 .setPositiveButton(android.R.string.ok, null)
                 .show();
+    }
+
+    /** Fehlerdialog mit Titel "Fehler" und einer Meldung aus den Ressourcen. */
+    public static void showErrorDialog(@NonNull Context context, @StringRes int messageRes) {
+        showInfoDialog(context, context.getString(R.string.error), context.getString(messageRes));
+    }
+
+    /** Release Notes aus assets/releasenotes.xml, darunter das Datum. */
+    public static void showReleaseNotesDialog(@NonNull Context context, @NonNull ReleaseNote note) {
+        // Einrückung wird bereits im ReleaseNoteHelper entfernt
+        showInfoDialog(context, note.getTitle(), note.getContent() + "\n\n" + note.getDate());
     }
 
     public interface OnDialogConfirmedListener {
