@@ -219,4 +219,9 @@
     <string name="save_note">Αποθήκευση</string>
     <string name="share_title_dialog_title">Τίτλος για τη σημείωση</string>
     <string name="share_title_dialog_message">Αφήστε το κενό για χρήση του προεπιλεγμένου τίτλου.</string>
+    <string name="toast_note_hidden">Note hidden</string>
+    <string name="toast_note_visible">Note visible</string>
+    <string name="changelog_of">Changelog of %s</string>
+    <string name="toast_note_unpinned">Note unpinned</string>
+    <string name="toast_note_pinned">Note pinned</string>
 </resources>
