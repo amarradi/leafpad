@@ -217,4 +217,9 @@
     <string name="save_note">保存</string>
     <string name="share_title_dialog_title">笔记标题</string>
     <string name="share_title_dialog_message">留空将使用默认标题。</string>
+    <string name="toast_note_hidden">Note hidden</string>
+    <string name="toast_note_visible">Note visible</string>
+    <string name="changelog_of">Changelog of %s</string>
+    <string name="toast_note_unpinned">Note unpinned</string>
+    <string name="toast_note_pinned">Note pinned</string>
 </resources>

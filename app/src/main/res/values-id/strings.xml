@@ -217,4 +217,9 @@
     <string name="save_note">Save</string>
     <string name="share_title_dialog_title">Title for the note</string>
     <string name="share_title_dialog_message">Leave empty to use the default title.</string>
+    <string name="toast_note_hidden">Note hidden</string>
+    <string name="toast_note_visible">Note visible</string>
+    <string name="changelog_of">Changelog of %s</string>
+    <string name="toast_note_unpinned">Note unpinned</string>
+    <string name="toast_note_pinned">Note pinned</string>
 </resources>
