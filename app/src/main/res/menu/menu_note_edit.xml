@@ -7,14 +7,20 @@
         android:id="@+id/action_setCategory"
         android:icon="@drawable/btn_category"
         android:title="@string/setCategory"
-        app:showAsAction="ifRoom"
+        app:showAsAction="always"
         />
+
+    <item
+        android:id="@+id/action_pin"
+        android:icon="@drawable/btn_pin"
+        android:title="@string/action_pin_note"
+        app:showAsAction="always" />
 
     <item
         android:id="@+id/action_hide"
         android:icon="@drawable/btn_hide"
         android:title="@string/hide_note"
-        app:showAsAction="ifRoom"/>
+        app:showAsAction="always"/>
 
     <item
         android:id="@+id/action_share_note"

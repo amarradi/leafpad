@@ -13,9 +13,11 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
@@ -34,6 +36,20 @@ import java.util.Map;
 import java.util.function.Consumer;
 
 public class DialogHelper {
+
+    public static void showToast(@NonNull Context context, @StringRes int messageRes) {
+        Toast.makeText(context, messageRes, Toast.LENGTH_SHORT).show();
+    }
+
+    /** Rückmeldung nach Anpinnen/Lösen im Editor. */
+    public static void showNotePinnedToast(@NonNull Context context, boolean pinned) {
+        showToast(context, pinned ? R.string.toast_note_pinned : R.string.toast_note_unpinned);
+    }
+
+    /** Rückmeldung nach Verstecken/Sichtbarmachen im Editor. */
+    public static void showNoteHiddenToast(@NonNull Context context, boolean hidden) {
+        showToast(context, hidden ? R.string.toast_note_hidden : R.string.toast_note_visible);
+    }
 
     public static void showInfoDialog(@NonNull Context context,
                                       @NonNull String title,

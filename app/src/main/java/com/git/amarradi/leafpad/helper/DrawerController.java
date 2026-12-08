@@ -219,11 +219,11 @@ public class DrawerController {
                 header.getPaddingRight(), header.getPaddingBottom());
     }
 
-    /** Unterster Eintrag: "Version 1.25" aus der Build-Konfiguration. */
+    /** Unterster Eintrag: "Changelog von 1.25" aus der Build-Konfiguration. */
     private void setupVersionFooter() {
         MenuItem item = navigationView.getMenu().findItem(R.id.nav_version);
         if (item != null) {
-            item.setTitle(activity.getString(R.string.version) + " " + BuildConfig.VERSION_NAME);
+            item.setTitle(activity.getString(R.string.changelog_of, BuildConfig.VERSION_NAME));
         }
     }
 
