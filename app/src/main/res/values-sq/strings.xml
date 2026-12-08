@@ -219,9 +219,9 @@
     <string name="save_note">Ruaje</string>
     <string name="share_title_dialog_title">Titull për shënimin</string>
     <string name="share_title_dialog_message">Që të përdoret titulli parazgjedhje, lëreni të zbrazët.</string>
-    <string name="toast_note_hidden">Note hidden</string>
-    <string name="toast_note_visible">Note visible</string>
-    <string name="changelog_of">Changelog of %s</string>
-    <string name="toast_note_unpinned">Note unpinned</string>
-    <string name="toast_note_pinned">Note pinned</string>
+    <string name="toast_note_hidden">Shënim i automatizuar</string>
+    <string name="toast_note_visible">Shënim i dukshëm</string>
+    <string name="changelog_of">Regjistër ndryshime i %s</string>
+    <string name="toast_note_unpinned">Shënimit iu hoq fiksimi</string>
+    <string name="toast_note_pinned">Shënim i fiksuar</string>
 </resources>
