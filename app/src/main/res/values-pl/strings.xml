@@ -223,9 +223,9 @@
     <string name="save_note">Zapisz</string>
     <string name="share_title_dialog_title">Tytuł notatki</string>
     <string name="share_title_dialog_message">Pozostaw puste, aby użyć domyślnego tytułu.</string>
-    <string name="toast_note_hidden">Note hidden</string>
-    <string name="toast_note_visible">Note visible</string>
-    <string name="changelog_of">Changelog of %s</string>
-    <string name="toast_note_unpinned">Note unpinned</string>
-    <string name="toast_note_pinned">Note pinned</string>
+    <string name="toast_note_hidden">Notatka ukryta</string>
+    <string name="toast_note_visible">Notatka widoczna</string>
+    <string name="changelog_of">Lista zmian %s</string>
+    <string name="toast_note_unpinned">Notatka odpięta</string>
+    <string name="toast_note_pinned">Notatka przypięta</string>
 </resources>
