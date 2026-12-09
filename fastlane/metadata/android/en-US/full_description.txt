@@ -8,8 +8,8 @@ Private
 
 Write and format
 • Headings, bold, italic, underline and bullet lists
-• Formatting bar above the keyboard while writing
-• Read mode: notes open nicely formatted, tap "Edit" to change them
+• Bar at the bottom: switch between reading (glasses) and writing (pen), with formatting buttons
+• Read mode: notes open nicely formatted, tap the pen to change them
 • Keep the screen on while reading, e.g. for recipes
 
 Organize

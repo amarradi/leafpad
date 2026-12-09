@@ -8,8 +8,8 @@ Privat
 
 Schreiben und formatieren
 • Überschriften, fett, kursiv, unterstrichen und Aufzählungen
-• Formatierungsleiste über der Tastatur beim Schreiben
-• Leseansicht: Notizen öffnen formatiert, über „Bearbeiten“ lassen sie sich ändern
+• Leiste unten: zwischen Lesen (Brille) und Schreiben (Stift) wechseln, mit Formatierungsknöpfen
+• Leseansicht: Notizen öffnen formatiert, über den Stift lassen sie sich ändern
 • Bildschirm beim Lesen anlassen, z. B. für Rezepte
 
 Ordnen
