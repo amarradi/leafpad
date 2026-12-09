@@ -219,9 +219,9 @@
     <string name="save_note">Salvesta</string>
     <string name="share_title_dialog_title">Märkme pealkiri</string>
     <string name="share_title_dialog_message">Vaikimisi pealkirja kasutamiseks jäta tühjaks.</string>
-    <string name="toast_note_hidden">Note hidden</string>
-    <string name="toast_note_visible">Note visible</string>
-    <string name="changelog_of">Changelog of %s</string>
-    <string name="toast_note_unpinned">Note unpinned</string>
-    <string name="toast_note_pinned">Note pinned</string>
+    <string name="toast_note_hidden">Märge on peidetud</string>
+    <string name="toast_note_visible">Märge on nähtav</string>
+    <string name="changelog_of">Muudatuste logi - %s</string>
+    <string name="toast_note_unpinned">Märge pole tõstetud esile</string>
+    <string name="toast_note_pinned">Märge on tõstetud esile</string>
 </resources>
