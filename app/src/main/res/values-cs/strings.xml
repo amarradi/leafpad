@@ -97,14 +97,14 @@
     <string name="toggle">Změna zobrazení</string>
     <string name="note_shared">Poznámka Sdělena</string>
     <string name="save_changes">Uložit změny</string>
-    <string name="notification_of_change_description">Oznámit o změnách ve poznámkách</string>
+    <string name="notification_of_change_description">Zeptat se pro uložení změn při odchodu z poznámky</string>
     <string name="discard">Zahodit</string>
     <string name="item_menu_description">Menu pro akce položky</string>
     <string name="not_initialized">Leafpad nebyl ještě inicializován!</string>
     <string name="empty_list">Žádné poznámky k dizpozici ve seznamu</string>
     <string name="search_hint">Co hledáte?</string>
     <string name="startIconDescription">Vyhledávájící pole</string>
-    <string name="notification_of_change">Oznámení o změnách</string>
+    <string name="notification_of_change">Zeptat se před uložením</string>
     <string name="unsaved_changes_message">Vaše poznámka byla upravena. Chcete uložit nebo zahodit změny?</string>
     <string name="unsaved_changes_title">Neuložené změny</string>
     <string name="no_search_results">Nic nenalezeno</string>
@@ -220,12 +220,12 @@
     <string name="format_bold">Tučně</string>
     <string name="expand_all">Rozbalit vše</string>
     <string name="collapse_all">Sbalit vše</string>
-    <string name="save_note">Save</string>
+    <string name="save_note">Uložit</string>
     <string name="share_title_dialog_title">Title for the note</string>
-    <string name="share_title_dialog_message">Leave empty to use the default title.</string>
-    <string name="toast_note_hidden">Note hidden</string>
-    <string name="toast_note_visible">Note visible</string>
-    <string name="changelog_of">Changelog of %s</string>
-    <string name="toast_note_unpinned">Note unpinned</string>
-    <string name="toast_note_pinned">Note pinned</string>
+    <string name="share_title_dialog_message">Zanechte prázdné pro použití výchozího názvu.</string>
+    <string name="toast_note_hidden">Poznámka skryta</string>
+    <string name="toast_note_visible">Poznámku lze vidět</string>
+    <string name="changelog_of">Záznam změn ve %s</string>
+    <string name="toast_note_unpinned">Poznámka odepnuta</string>
+    <string name="toast_note_pinned">Poznámka připnuta</string>
 </resources>
