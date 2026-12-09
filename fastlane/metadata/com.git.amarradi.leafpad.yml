@@ -1,36 +1,85 @@
 Categories:
+  - Note
   - Writing
 License: GPL-3.0-only
 AuthorName: Marcus Radisch
-WebSite: https://github.com/amarradi/leafpad
 SourceCode: https://github.com/amarradi/leafpad
 IssueTracker: https://github.com/amarradi/leafpad/issues
+Translation: https://hosted.weblate.org/engage/leafpad
 Changelog: https://github.com/amarradi/leafpad/releases
+Liberapay: amarrradi
 
 AutoName: Leafpad
 
 RepoType: git
 Repo: https://github.com/amarradi/leafpad.git
+Binaries: https://github.com/amarradi/leafpad/releases/download/leafpad_%v/app-release.apk
 
 Builds:
-  - versionName: '1.20'
-    versionCode: 28
-    commit: leafpad_1.20
+  - versionName: '1.21'
+    versionCode: 29
+    commit: f7883163251dd14274670fa5dffb4e61112ef0fd
     subdir: app
     gradle:
       - yes
-    prebuild: |
-      # Remove temporary folder safely before build
-      if [ -d ".tmp" ]; then
-        echo "Removing .tmp directory before build..."
-        rm -rf .tmp
-      else
-        echo ".tmp directory not found, skipping removal."
-      fi
-    scanignore:
-      - .fettmp/
+
+  - versionName: '1.22'
+    versionCode: 30
+    commit: a9c5bcd4ea482db9ea58340da5ff939dc321307c
+    subdir: app
+    sudo:
+      - echo "deb https://deb.debian.org/debian bookworm main" > /etc/apt/sources.list.d/bookworm.list
+      - apt-get update
+      - apt-get install -y -t bookworm openjdk-17-jdk-headless
+      - update-java-alternatives -s java-1.17.0-openjdk-amd64
+    gradle:
+      - yes
+    prebuild: sed -i -e '/foojay/d' ../settings.gradle
+
+  - versionName: '1.23'
+    versionCode: 31
+    commit: 0f9725fbb2d0c3e0bfef4bfc7b18969e280c369b
+    subdir: app
+    sudo:
+      - echo "deb https://deb.debian.org/debian bookworm main" > /etc/apt/sources.list.d/bookworm.list
+      - apt-get update
+      - apt-get install -y -t bookworm openjdk-17-jdk-headless
+      - update-java-alternatives -s java-1.17.0-openjdk-amd64
+    gradle:
+      - yes
+    prebuild: sed -i -e '/foojay/d' ../settings.gradle
+
+  - versionName: '1.24'
+    versionCode: 32
+    commit: c1bf0920c98a6a831012c262e00f16a3cc86015d
+    subdir: app
+    sudo:
+      - echo "deb https://deb.debian.org/debian bookworm main" > /etc/apt/sources.list.d/bookworm.list
+      - apt-get update
+      - apt-get install -y -t bookworm openjdk-17-jdk-headless
+      - update-java-alternatives -s java-1.17.0-openjdk-amd64
+    gradle:
+      - yes
+    prebuild: sed -i -e '/foojay/d' ../settings.gradle
+
+  - versionName: '1.25'
+    versionCode: 33
+    commit: 962442728d84ebeddb7f255b91ddaa2630d51290
+    subdir: app
+    sudo:
+      - echo "deb https://deb.debian.org/debian bookworm main" > /etc/apt/sources.list.d/bookworm.list
+      - apt-get update
+      - apt-get install -y -t bookworm openjdk-17-jdk-headless
+      - update-java-alternatives -s java-1.17.0-openjdk-amd64
+    gradle:
+      - yes
+    prebuild:
+      - sed -i -e '/foojay/d' ../settings.gradle
+      - sed -i -e '/org.gradle.java.home/d' ../gradle.properties
+
+AllowedAPKSigningKeys: 3ece727648c312b6644b663cdfe54177250718dd32a36c8819d1222e18842f31
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: '1.20'
-CurrentVersionCode: 28
+CurrentVersion: '1.25'
+CurrentVersionCode: 33
