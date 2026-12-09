@@ -172,9 +172,15 @@ public class MainActivity extends AppCompatActivity implements SharedPreferences
             androidx.core.graphics.Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
             int fabMargin = getResources().getDimensionPixelSize(R.dimen.fab_margin);
-            lp.bottomMargin = systemBars.bottom + fabMargin;
-            lp.rightMargin = systemBars.right + fabMargin;
-            v.setLayoutParams(lp);
+            int bottom = systemBars.bottom + fabMargin;
+            int right = systemBars.right + fabMargin;
+            // Nur bei echter Änderung neu layouten, sonst entsteht auf manchen
+            // Geräten (z. B. Android 10) eine Layout-Schleife und der Button flackert.
+            if (lp.bottomMargin != bottom || lp.rightMargin != right) {
+                lp.bottomMargin = bottom;
+                lp.rightMargin = right;
+                v.setLayoutParams(lp);
+            }
             return insets;
         });
 
@@ -191,14 +197,36 @@ public class MainActivity extends AppCompatActivity implements SharedPreferences
                 return true;
             });
         }
+        final int fabScrollThreshold = (int) (24 * getResources().getDisplayMetrics().density);
         recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
+            private int accumulatedDy = 0;
+
+            @Override
+            public void onScrollStateChanged(@NonNull RecyclerView rv, int newState) {
+                if (newState == RecyclerView.SCROLL_STATE_IDLE) {
+                    accumulatedDy = 0;
+                    // Liste ganz oben oder nicht scrollbar: Button immer ausgeklappt
+                    if (!rv.canScrollVertically(-1) && !fab.isExtended()) {
+                        fab.extend();
+                    }
+                }
+            }
+
             @Override
             public void onScrolled(@NonNull RecyclerView rv, int dx, int dy) {
                 super.onScrolled(rv, dx, dy);
-                if (dy > 0 && fab.isExtended()) {
+                // Nur echtes Scrollen durch den Nutzer auswerten. Kleine Layout-
+                // Korrekturen (dy = ±1 px) ließen den Button sonst ständig zwischen
+                // shrink() und extend() springen.
+                if (rv.getScrollState() == RecyclerView.SCROLL_STATE_IDLE) return;
+                if ((dy > 0) != (accumulatedDy > 0)) accumulatedDy = 0;
+                accumulatedDy += dy;
+                if (accumulatedDy > fabScrollThreshold && fab.isExtended()) {
                     fab.shrink();
-                } else if (dy < 0 && !fab.isExtended()) {
+                    accumulatedDy = 0;
+                } else if (accumulatedDy < -fabScrollThreshold && !fab.isExtended()) {
                     fab.extend();
+                    accumulatedDy = 0;
                 }
             }
         });

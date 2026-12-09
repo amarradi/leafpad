@@ -122,7 +122,7 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <!-- Leseansicht: formatierter Text ohne Markdown-Zeichen, nicht editierbar.
-                 Umschalten über den FAB (NoteEditActivity.applyMode). -->
+                 Umschalten über mode_toggle in der Bottom Bar (NoteEditActivity.applyMode). -->
             <TextView
                 android:id="@+id/body_read"
                 android:layout_width="match_parent"
@@ -133,116 +133,107 @@
                 android:paddingStart="16dp"
                 android:paddingTop="16dp"
                 android:paddingEnd="16dp"
-                android:paddingBottom="88dp"
+                android:paddingBottom="16dp"
                 android:textAppearance="?attr/textAppearanceBodyLarge"
                 android:textIsSelectable="true"
                 android:visibility="gone" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <!-- Formatierungsleiste: nur sichtbar, solange der Text den Fokus hat.
-         Abstand zur Tastatur setzt NoteEditActivity über die Window-Insets. -->
+    <!-- Bottom Bar im Stil der M3 Docked Toolbar: 64dp, colorSurfaceContainer, flach.
+         Links die Formatierungsknöpfe (nur solange der Text den Fokus hat), rechts der
+         Umschalter Lesen ↔ Schreiben. Höhe und Abstand nach unten (Tastatur bzw.
+         Navigationsleiste) setzt NoteEditActivity über die Window-Insets; die Fläche
+         reicht dabei bis unter die Navigationsleiste. -->
     <LinearLayout
-        android:id="@+id/format_bar"
+        android:id="@+id/bottom_bar"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/format_bar_height"
+        android:layout_height="@dimen/bottom_bar_height"
         android:layout_gravity="bottom"
         android:background="?attr/colorSurfaceContainer"
-        android:elevation="4dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="8dp"
-        android:paddingEnd="8dp"
-        android:visibility="gone">
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:theme="@style/ThemeOverlay.Leafpad.BottomBar">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/format_heading"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="56dp"
+        <!-- Scrollbar, weil 6 Knöpfe + Umschalter auf schmalen Geräten nicht passen -->
+        <HorizontalScrollView
+            android:id="@+id/format_buttons_scroll"
+            android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:contentDescription="@string/format_heading"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            android:text="H"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            tools:ignore="HardcodedText" />
+            android:layout_weight="1"
+            android:overScrollMode="never"
+            android:scrollbars="none"
+            android:visibility="invisible">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/format_bold"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="56dp"
-            android:layout_height="match_parent"
-            android:contentDescription="@string/format_bold"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            android:text="B"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            tools:ignore="HardcodedText" />
+            <LinearLayout
+                android:id="@+id/format_buttons"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/format_italic"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="56dp"
-            android:layout_height="match_parent"
-            android:contentDescription="@string/format_italic"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            android:text="I"
-            android:textSize="18sp"
-            android:textStyle="italic"
-            tools:ignore="HardcodedText" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/format_heading"
+                    style="@style/Widget.Leafpad.BottomBar.IconButton"
+                    android:contentDescription="@string/format_heading"
+                    app:icon="@drawable/ic_format_heading" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/format_underline"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="56dp"
-            android:layout_height="match_parent"
-            android:contentDescription="@string/format_underline"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            android:text="U"
-            android:textSize="18sp"
-            tools:ignore="HardcodedText" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/format_bold"
+                    style="@style/Widget.Leafpad.BottomBar.IconButton"
+                    android:contentDescription="@string/format_bold"
+                    app:icon="@drawable/ic_format_bold" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/format_bullet"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="56dp"
-            android:layout_height="match_parent"
-            android:contentDescription="@string/format_bullet"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            android:text="•"
-            android:textSize="22sp"
-            tools:ignore="HardcodedText" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/format_italic"
+                    style="@style/Widget.Leafpad.BottomBar.IconButton"
+                    android:contentDescription="@string/format_italic"
+                    app:icon="@drawable/ic_format_italic" />
 
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/format_underline"
+                    style="@style/Widget.Leafpad.BottomBar.IconButton"
+                    android:contentDescription="@string/format_underline"
+                    app:icon="@drawable/ic_format_underlined" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/format_bullet"
+                    style="@style/Widget.Leafpad.BottomBar.IconButton"
+                    android:contentDescription="@string/format_bullet"
+                    app:icon="@drawable/ic_format_list_bulleted" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/format_clear"
+                    style="@style/Widget.Leafpad.BottomBar.IconButton"
+                    android:contentDescription="@string/format_clear"
+                    app:icon="@drawable/ic_format_clear" />
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="32dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:background="?attr/colorOutlineVariant" />
+
+        <!-- Hauptaktion als breiter, gefüllter Tonal-Icon-Button.
+             Icon zeigt den Zielmodus: Brille = zum Lesen, Stift = zum Schreiben.
+             Icon und Beschreibung setzt NoteEditActivity.applyMode. -->
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/format_clear"
-            style="@style/Widget.Material3.Button.IconButton"
-            android:layout_width="56dp"
-            android:layout_height="match_parent"
-            android:contentDescription="@string/format_clear"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            app:icon="@drawable/ic_format_clear"
-            app:iconTint="?attr/colorPrimary" />
+            android:id="@+id/mode_toggle"
+            style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
+            android:layout_width="64dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/fab_read"
+            android:insetTop="4dp"
+            android:insetBottom="4dp"
+            app:icon="@drawable/ic_read"
+            app:iconGravity="textStart"
+            app:iconPadding="0dp" />
     </LinearLayout>
-
-    <!-- Lesen ↔ Bearbeiten. Stil (Farben) wie der FAB der Hauptansicht über
-         extendedFloatingActionButtonStyle im Theme. Abstand nach unten setzt
-         NoteEditActivity über die Insets. -->
-    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
-        android:id="@+id/fab_mode"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|end"
-        android:layout_marginEnd="@dimen/fab_margin"
-        android:layout_marginBottom="@dimen/fab_margin"
-        android:contentDescription="@string/fab_edit"
-        android:text="@string/fab_label_edit"
-        app:icon="@drawable/ic_edit" />
 
     <!-- Snackbar anchor unten (optional) -->
     <View

@@ -5,7 +5,6 @@ import android.app.Application;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
-import android.os.PowerManager;
 import android.view.WindowManager;
 
 import androidx.appcompat.app.AppCompatDelegate;
@@ -34,8 +33,6 @@ public class Leafpad extends Application {
     public static final String PREF_COLLAPSED_NOTES = "collapsed_notes";
     public static final String PREF_SORT_MODE = "sort_mode";
 
-    private static PowerManager.WakeLock wakeLock;
-
     private static Leafpad instance;
 
     @Override
@@ -49,21 +46,6 @@ public class Leafpad extends Application {
         applyTheme();
         saveShowHidden(false);
 
-    }
-    public static void enableWakeLock(Context context) {
-        if (wakeLock == null || !wakeLock.isHeld()) {
-            PowerManager pm = (PowerManager) context.getSystemService(Context.POWER_SERVICE);
-            wakeLock = pm.newWakeLock(PowerManager.SCREEN_DIM_WAKE_LOCK | PowerManager.ACQUIRE_CAUSES_WAKEUP, "Leafpad:KeepScreenOn");
-            wakeLock.setReferenceCounted(false);
-            wakeLock.acquire();
-        }
-    }
-
-    public static void disableWakeLock() {
-        if (wakeLock != null && wakeLock.isHeld()) {
-            wakeLock.release();
-        }
-        wakeLock = null;
     }
 
     public static Leafpad getInstance() {

@@ -97,8 +97,8 @@
     <string name="search_hint">Për ç’po shihni?</string>
     <string name="discard">Hidhi tej</string>
     <string name="startIconDescription">Fushë kërkimesh</string>
-    <string name="notification_of_change_description">Njofto rreth ndryshimesh në shënime</string>
-    <string name="notification_of_change">Njoftim ndryshimesh</string>
+    <string name="notification_of_change_description">Pyet në të ruhen apo jo ndryshimet, kur lihet një shënim</string>
+    <string name="notification_of_change">Pyet para ruajtjesh</string>
     <string name="not_initialized">Leafpad-i ende i pagatitur!</string>
     <string name="unsaved_changes_message">Shënimi juaj është ndryshuar. Doni të ruhen ndryshimet, apo të hidhen tej?</string>
     <string name="unsaved_changes_title">Ndryshime të paruajtura</string>
@@ -207,15 +207,21 @@
     <string name="drawer_open">Hap lëvizjen</string>
     <string name="drawer_rate">Vlerësojeni aplikacionin</string>
     <string name="format_clear">Spastroja formatimin</string>
-    <string name="fab_label_edit">Përpunojeni</string>
     <string name="format_italic">Të pjerrëta</string>
     <string name="format_underline">Të nënvijëzuara</string>
     <string name="format_bullet">Listë me toptha</string>
     <string name="format_heading">Krye (K1, K2, K3)</string>
-    <string name="fab_read">Përpunimi mbaroi</string>
+    <string name="fab_read">Lexoni shënimin</string>
     <string name="fab_edit">Përpunoni shënim</string>
-    <string name="fab_label_read">Lexojeni</string>
     <string name="format_bold">Të trasha</string>
     <string name="expand_all">Zgjeroje krejt</string>
     <string name="collapse_all">Tkurri krejt</string>
+    <string name="save_note">Ruaje</string>
+    <string name="share_title_dialog_title">Titull për shënimin</string>
+    <string name="share_title_dialog_message">Që të përdoret titulli parazgjedhje, lëreni të zbrazët.</string>
+    <string name="toast_note_hidden">Shënim i automatizuar</string>
+    <string name="toast_note_visible">Shënim i dukshëm</string>
+    <string name="changelog_of">Regjistër ndryshime i %s</string>
+    <string name="toast_note_unpinned">Shënimit iu hoq fiksimi</string>
+    <string name="toast_note_pinned">Shënim i fiksuar</string>
 </resources>

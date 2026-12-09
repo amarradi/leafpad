@@ -5,26 +5,74 @@ import android.content.DialogInterface;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.view.Window;
+import android.view.WindowManager;
+import android.view.inputmethod.EditorInfo;
+import android.widget.Button;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
 import androidx.preference.PreferenceManager;
 
 import com.git.amarradi.leafpad.Leafpad;
 import com.git.amarradi.leafpad.R;
+import com.git.amarradi.leafpad.model.ReleaseNote;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
 import com.jaredrummler.android.colorpicker.ColorPickerDialog;
 
 import java.lang.ref.WeakReference;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.Consumer;
 
+/**
+ * Zentrale Stelle für alle Rückmeldungen an den Nutzer: Dialoge, Toasts und Snackbars.
+ */
 public class DialogHelper {
+
+    // ------------------------------------------------------------------
+    // Toasts & Snackbars
+    // ------------------------------------------------------------------
+
+    public static void showToast(@NonNull Context context, @StringRes int messageRes) {
+        Toast.makeText(context, messageRes, Toast.LENGTH_SHORT).show();
+    }
+
+    public static void showLongToast(@NonNull Context context, @NonNull String message) {
+        Toast.makeText(context, message, Toast.LENGTH_LONG).show();
+    }
+
+    /** Rückmeldung nach Anpinnen/Lösen im Editor. */
+    public static void showNotePinnedToast(@NonNull Context context, boolean pinned) {
+        showToast(context, pinned ? R.string.toast_note_pinned : R.string.toast_note_unpinned);
+    }
+
+    /** Rückmeldung nach Verstecken/Sichtbarmachen im Editor. */
+    public static void showNoteHiddenToast(@NonNull Context context, boolean hidden) {
+        showToast(context, hidden ? R.string.toast_note_hidden : R.string.toast_note_visible);
+    }
+
+    public static void showSnackbar(@Nullable View anchor, @NonNull String message) {
+        if (anchor != null) {
+            Snackbar.make(anchor, message, Snackbar.LENGTH_SHORT).show();
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // Dialoge
+    // ------------------------------------------------------------------
 
     public static void showInfoDialog(@NonNull Context context,
                                       @NonNull String title,
@@ -35,6 +83,17 @@ public class DialogHelper {
                 .setMessage(message)
                 .setPositiveButton(android.R.string.ok, null)
                 .show();
+    }
+
+    /** Fehlerdialog mit Titel "Fehler" und einer Meldung aus den Ressourcen. */
+    public static void showErrorDialog(@NonNull Context context, @StringRes int messageRes) {
+        showInfoDialog(context, context.getString(R.string.error), context.getString(messageRes));
+    }
+
+    /** Release Notes aus assets/releasenotes.xml, darunter das Datum. */
+    public static void showReleaseNotesDialog(@NonNull Context context, @NonNull ReleaseNote note) {
+        // Einrückung wird bereits im ReleaseNoteHelper entfernt
+        showInfoDialog(context, note.getTitle(), note.getContent() + "\n\n" + note.getDate());
     }
 
     public interface OnDialogConfirmedListener {
@@ -126,13 +185,105 @@ public class DialogHelper {
                 .show();
     }
 
-    public static void showTitleRequiredDialog(Context context,  DialogInterface.OnClickListener discardListener) {
-        new MaterialAlertDialogBuilder(context)
+    /**
+     * Notizen ohne Titel werden nie gespeichert. Der Dialog bietet deshalb ein Titelfeld:
+     * Titel eingeben und speichern, Notiz verwerfen oder abbrechen und weiter bearbeiten.
+     * "Speichern" ist nur aktiv, solange ein Titel eingegeben ist.
+     */
+    public static void showTitleRequiredDialog(Context context, Consumer<String> onSave, Runnable onDiscard) {
+        View view = LayoutInflater.from(context).inflate(R.layout.dialog_title_required, null);
+        TextInputEditText titleInput = view.findViewById(R.id.title_required_edit);
+
+        AlertDialog dialog = new MaterialAlertDialogBuilder(context)
                 .setTitle(R.string.title_required)
                 .setMessage(R.string.please_enter_a_title)
-                .setPositiveButton(android.R.string.ok, null)
-                .setNegativeButton(R.string.discard, discardListener)
-                .show();
+                .setView(view)
+                .setPositiveButton(R.string.save_note, (d, w) -> onSave.accept(textOf(titleInput)))
+                .setNegativeButton(R.string.discard, (d, w) -> onDiscard.run())
+                .setNeutralButton(R.string.cancel, null)
+                .create();
+
+        // Tastatur gleich mit dem Dialog öffnen
+        Window window = dialog.getWindow();
+        if (window != null) {
+            window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
+        }
+        dialog.show();
+        titleInput.requestFocus();
+
+        Button saveButton = dialog.getButton(DialogInterface.BUTTON_POSITIVE);
+        saveButton.setEnabled(false);
+        titleInput.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                saveButton.setEnabled(!s.toString().trim().isEmpty());
+            }
+        });
+
+        // "Fertig" auf der Tastatur speichert, sofern ein Titel da ist
+        titleInput.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_DONE && saveButton.isEnabled()) {
+                dialog.dismiss();
+                onSave.accept(textOf(titleInput));
+                return true;
+            }
+            return actionId == EditorInfo.IME_ACTION_DONE;
+        });
+    }
+
+    /**
+     * Titel für Text, der von einer anderen App an Leafpad geteilt wurde.
+     * Gespeichert wird immer: Ein leeres Feld oder nur Leerzeichen ergeben den Standardtitel,
+     * ebenso das Schließen per Zurück-Taste oder Tipp neben den Dialog.
+     */
+    public static void showShareTitleDialog(Context context, String defaultTitle, Consumer<String> onSave) {
+        View view = LayoutInflater.from(context).inflate(R.layout.dialog_title_required, null);
+        TextInputLayout titleLayout = view.findViewById(R.id.title_required_layout);
+        TextInputEditText titleInput = view.findViewById(R.id.title_required_edit);
+        titleLayout.setPlaceholderText(defaultTitle);
+
+        AlertDialog dialog = new MaterialAlertDialogBuilder(context)
+                .setTitle(R.string.share_title_dialog_title)
+                .setMessage(R.string.share_title_dialog_message)
+                .setView(view)
+                .setPositiveButton(R.string.save_note,
+                        (d, w) -> onSave.accept(titleOrDefault(titleInput, defaultTitle)))
+                // onCancel kommt nur bei Zurück/Tipp daneben, nicht beim Button
+                .setOnCancelListener(d -> onSave.accept(defaultTitle))
+                .create();
+
+        Window window = dialog.getWindow();
+        if (window != null) {
+            window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
+        }
+        dialog.show();
+        titleInput.requestFocus();
+
+        titleInput.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_DONE) {
+                dialog.dismiss();
+                onSave.accept(titleOrDefault(titleInput, defaultTitle));
+                return true;
+            }
+            return false;
+        });
+    }
+
+    private static String titleOrDefault(TextInputEditText input, String defaultTitle) {
+        String title = textOf(input);
+        return title.isEmpty() ? defaultTitle : title;
+    }
+
+    private static String textOf(TextInputEditText input) {
+        return input.getText() != null ? input.getText().toString().trim() : "";
     }
 
     public static void showKeepScreenOnWarningDialog(Context context, OnDialogConfirmedListener listener) {

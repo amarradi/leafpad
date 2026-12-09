@@ -1,3 +1,30 @@
-Jednoduchý deník pro psaní beze cloudového připojení, beze databáze a žádné oprávnění potřeba.
+Leafpad je jednoduchý deník. Zapisujte, upravujte a organizujte vaše poznámky - zcela offline, bez účtu a bez nežádoucímu přístupu k vaších osobních dat.
 
-Je open source. Můžete psát, upravovat a skrýt poznámky od zvědavých očích.
+Soukromý
+• Pracuje zcela offline, žádný cloud, žádné sledování
+• Vaše poznámky jsou uloženy pouze na vašem zařízením
+• Skryjte poznámky od zvědavých očích
+• Odstraněné poznámky jsou zcela odstraněny
+
+Zapisování a formátování
+• Nadpisy, odrážkové seznamy, písmo tučně, s kurzívou nebo podtrženě
+• Formátovací lišta nad klávesnicí při psaní
+• Čtecí režim: poznámky se otevřou pěkně naformátované, klepněte na "Upravit" pro jejich změnu
+• Nechte obrazovku zapnutou při čtení (např. pro recepty)
+
+Organizujte
+• Kategorie s vlastními názvy a barev, libovolný počet pro každou poznámku
+• Připněte důležité poznámky na vrch
+• Seřaďte podle data nebo názvu
+• Přepněte mezi zobrazení jako seznam nebo mřížku
+• Rozbalte nebo sbalte všechny poznámky na jednou
+• Hledejte v názvech, textu a kategoriích
+
+Více
+• Zálohujte a obnovujte všechny vaše poznámky a kategorie uložené jako ZIP soubor
+• Sdílejte vaše poznámky s jinými aplikacemi nebo vytvořte poznámky z textu sdílený od Leafpad
+• Vytvořte novou poznámku z ikony aplikace (dlouhé klepnutí)
+• Světlé a tmavé téma
+• Dostupný v různých jazycích - pomozte překládat na Weblate
+
+Leafpad je svobodný software a má otevřený zdrojový kód.

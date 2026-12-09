@@ -34,6 +34,7 @@
     <string name="tell_about">Was ich über Leafpad erzählen möchte</string>
     <string name="version">Version</string>
     <string name="change">Version</string>
+    <string name="changelog_of">Changelog von %s</string>
     <string name="what_is_leafpad">Leafpad ist eine einfache App zum Schreiben von Notizen. Mit dieser App kann man auf seinem Telefon Noitzen erstellen, bearbeiten, versenden oder löschen.</string>
     <string name="leafpad_work">Leafpad speichert alle Daten lokal auf deinem Smartphone. Die Notizen oder die Metadaten wie Datum und Uhrzeit werden in keiner Cloud abgelegt und mit niemandem geteilt. Es wird auch keine Textanalyse durchgeführt. Die Notizen gehören dir. Du entscheidest, was du damit machst.</string>
     <string name="rev20_12">Vor dem Thron aber sah ich die Toten stehen, vom Größten bis zum Kleinsten. Es wurden Bücher aufgeschlagen, in denen alle Taten aufgeschrieben sind, und dann noch ein anderes Buch: das Buch des Lebens. Anschließend wurde Gericht über die Toten gehalten. Jeder bekam das Urteil, das seinen Taten entsprach. Offenbarung des Johannes 20 Vers 12</string>
@@ -43,12 +44,15 @@
     <string name="find_code_on_github_summary">Sie können den Quellcode von Leafpad über das Repository einsehen und überprüfen. Für Änderungswünsche und Fehlermeldungen können Sie gerne ein sogenanntes Issue öffnen.</string>
     <string name="title_licence">Lizenzen</string>
     <string name="licence">Open source Lizenzen</string>
-    <string name="notification_of_change">Benachrichtigung bei Änderungen</string>
-    <string name="notification_of_change_description">Über Änderungen in Notizen benachrichtigen</string>
+    <string name="notification_of_change">Speichern bestätigen</string>
+    <string name="notification_of_change_description">Beim Verlassen einer Notiz fragen, ob Änderungen gespeichert werden</string>
     <string name="unsaved_changes_title">Ungespeicherte Änderungen</string>
     <string name="unsaved_changes_message">Ihre Notiz hat sich geändert. Möchten Sie die Änderungen speichern oder verwerfen?</string>
     <string name="discard">Verwerfen</string>
     <string name="save_changes">Änderungen speichern</string>
+    <string name="save_note">Speichern</string>
+    <string name="share_title_dialog_title">Titel für die Notiz</string>
+    <string name="share_title_dialog_message">Leer lassen, um den Standardtitel zu verwenden.</string>
     <string name="share_note">Notiz teilen?</string>
     <string name="note_will_be_saved_first">Notiz wird erst gespeichert</string>
     <string name="thanks">Danke Stefan, Stefan, Manuel, Falk, Stephanie und Emil für eure Ideen und das Testen der App.</string>
@@ -202,9 +206,13 @@
     <string name="sort_title_asc">Titel A-Z</string>
     <string name="sort_title_desc">Titel Z-A</string>
     <string name="sort_date_asc">älteste zuerst</string>
-    <string name="action_pin_note">Pin note</string>
-    <string name="action_unpin_note">Unpin note</string>
-    <string name="pinned_note_description">This note is pinned</string>
+    <string name="action_pin_note">Notiz anheften</string>
+    <string name="action_unpin_note">Notiz lösen</string>
+    <string name="pinned_note_description">Diese Notiz ist angeheftet</string>
+    <string name="toast_note_pinned">Notiz angeheftet</string>
+    <string name="toast_note_unpinned">Notiz gelöst</string>
+    <string name="toast_note_hidden">Notiz versteckt</string>
+    <string name="toast_note_visible">Notiz sichtbar</string>
     <string name="drawer_open">Navigation öffnen</string>
     <string name="drawer_rate">App bewerten</string>
     <string name="drawer_github">Quellcode auf GitHub</string>
@@ -216,9 +224,7 @@
     <string name="format_underline">Unterstrichen</string>
     <string name="format_bullet">Aufzählung</string>
     <string name="fab_edit">Notiz bearbeiten</string>
-    <string name="fab_read">Bearbeiten beenden</string>
+    <string name="fab_read">Notiz lesen</string>
     <string name="format_heading">Überschrift (H1, H2, H3)</string>
     <string name="format_clear">Formatierung entfernen</string>
-    <string name="fab_label_edit">Bearbeiten</string>
-    <string name="fab_label_read">Lesen</string>
 </resources>

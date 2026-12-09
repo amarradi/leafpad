@@ -55,5 +55,6 @@
 
     <!-- category -->
     <dimen name="category_label_radius">16dp</dimen>
-    <dimen name="format_bar_height">48dp</dimen>
+    <!-- Höhe der Bottom Bar im Editor (M3 Docked Toolbar) -->
+    <dimen name="bottom_bar_height">64dp</dimen>
 </resources>

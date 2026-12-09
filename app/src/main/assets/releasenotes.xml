@@ -1,41 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <releasenote>
-    <title>Leafpad 1.25 - Was hat sich verändert</title>
+    <title>Leafpad 1.26 - Was hat sich verändert</title>
     <content>
-        Neu: Seitenleiste
-        • Alle Einstellungen in der Seitenleiste, ersetzt den bisherigen Einstellungsbildschirm
-        • Umschalten zwischen Listen- und Rasteransicht
-        • Versionsanzeige am Ende der Seitenleiste
+        Neu: Leiste im Editor
+        • Lesen und Schreiben über eine Leiste am unteren Rand umschalten, kein Knopf verdeckt mehr den Text
+        • Lesebrille wechselt in die Leseansicht, Stift zurück zum Schreiben
+        • Die Formatierungsknöpfe stehen beim Schreiben in derselben Leiste
+        • Auch bei langen Notizen bleibt die letzte Zeile sichtbar
+        • Verständliche Symbole für Überschrift, fett, kursiv, unterstrichen und Aufzählung
 
-        Neu: Formatierung und Leseansicht
-        • Überschriften, fett, kursiv, unterstrichen und Aufzählungen über eine Leiste beim Schreiben
-        • Notizen öffnen formatiert in der Leseansicht und lassen sich über "Bearbeiten" ändern
+        Neu: Titel schneller vergeben
+        • Fehlt beim Speichern der Titel, lässt er sich direkt im Hinweis eingeben und die Notiz speichern
+        • Text aus anderen Apps an Leafpad teilen: Titel gleich beim Empfang festlegen, leer lassen ergibt den Standardtitel
 
-        Notizübersicht optimiert
-        • Beliebig viele Notizen anpinnen, sie stehen dann am Anfang
-        • Alle Notizen auf einmal aus- oder einklappen über das Menü
-        • Mehr Infos in der Übersicht sichtbar
-        • Nach dem Sortieren wird nach oben gescrollt
+        Optik
+        • Menüs, Seitenleiste und Dialoge in einheitlichen, zum Grün passenden Farben
+        • Leiste im Stil von Material 3, hell und dunkel
+        • Schalter "Speichern bestätigen" in der Seitenleiste verständlicher benannt
+        • Grünes Design jetzt auch unter Android 7.1 bis 14, dort waren Knopf und Karten bisher lila
 
-        Kategorien optimiert
-        • Eine aus der Notiz heraus angelegte Kategorie ist gleich ausgewählt
-        • Die Kategorien einer Notiz stehen bei der Auswahl oben
-        • Auswahl durch Antippen der ganzen Zeile
-        • Korrektur: Kategorien bleiben beim Ausblenden einer Notiz erhalten
-        • Korrektur: Wiederherstellen einer alten Sicherung löscht keine Kategorien mehr
+        Fehlerbehebungen
+        • Der Knopf "notieren" flackert unter Android 10 nicht mehr und reagiert zuverlässig
+        • Englische Texte: veraltete Fassungen entfernt, jetzt gelten überall die korrigierten Texte
 
-        Korrekturen
-        • Absturz beim schnellen Verlassen einer Notiz behoben
-        • Absturz nach Sichern oder Wiederherstellen behoben
-        • Stabilität beim Bearbeiten von Notizen verbessert
-        • Aus der Suche geöffnete Notizen führen immer zurück zur Suche
-        • Leere neue Notizen werden ohne Hinweis verworfen
-        • Die Toolbar bleibt beim Scrollen weiß
+        Datenschutz
+        • "Bildschirm anlassen" kommt ohne eigene Berechtigung aus, Leafpad braucht die Berechtigung zum Wachhalten des Geräts (WAKE_LOCK) nicht mehr
 
         Sprachen
         • Übersetzungen aktualisiert
-        • Neue Sprache hinzugefügt
     </content>
-    <date>27.11.2026</date>
-    <time>23:09</time>
+    <date>07.12.2026</date>
+    <time>10:15</time>
 </releasenote>

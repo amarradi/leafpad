@@ -1,0 +1,15 @@
+Editor bar
+• Switch between reading and writing from a bar at the bottom, no button covers your text anymore
+• Glasses for read mode, pen for writing, formatting in the same bar
+
+Add titles faster
+• Missing title? Enter it right in the prompt
+• Shared text: set a title as soon as it arrives
+
+Look and fixes
+• Green theme now also on Android 7.1 to 14
+• The add button no longer flickers on Android 10
+• Corrected English texts
+• One permission fewer (WAKE_LOCK)
+
+Translations updated

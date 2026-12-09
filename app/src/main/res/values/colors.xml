@@ -27,6 +27,16 @@
         <color name="md_theme_background">#F5F5F5</color>
         <color name="md_theme_onBackground">#1C1C1C</color>
         <color name="md_theme_surface">#FFFFFF</color>
+        <!-- M3 Surface-Container-Familie, neutral mit leichter Grüntönung -->
+        <color name="md_theme_surfaceContainerLowest">#FFFFFF</color>
+        <color name="md_theme_surfaceContainerLow">#F4F7F4</color>
+        <color name="md_theme_surfaceContainer">#EDF2EE</color>
+        <color name="md_theme_surfaceContainerHigh">#E7ECE8</color>
+        <color name="md_theme_surfaceContainerHighest">#E1E6E2</color>
+        <color name="md_theme_surfaceDim">#D8DDD9</color>
+        <color name="md_theme_surfaceBright">#FFFFFF</color>
+        <color name="md_theme_surfaceVariant">#DCE5DD</color>
+        <color name="md_theme_onSurfaceVariant">#414942</color>
         <color name="md_theme_onSurface">#1C1C1C</color>
 
         <!-- Fehlerfarbe -->

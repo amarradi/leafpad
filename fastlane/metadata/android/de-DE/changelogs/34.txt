@@ -1,0 +1,15 @@
+Leiste im Editor
+• Lesen und Schreiben über eine Leiste unten umschalten, kein Knopf verdeckt mehr den Text
+• Brille zum Lesen, Stift zum Schreiben, Formatierung in derselben Leiste
+
+Titel schneller vergeben
+• Fehlt der Titel, direkt im Hinweis eingeben
+• Geteilter Text: Titel beim Empfang festlegen
+
+Optik und Fehler
+• Grünes Design auch unter Android 7.1 bis 14
+• Kein Flackern des Knopfs unter Android 10
+• Englische Texte korrigiert
+• Eine Berechtigung weniger
+
+Übersetzungen aktualisiert

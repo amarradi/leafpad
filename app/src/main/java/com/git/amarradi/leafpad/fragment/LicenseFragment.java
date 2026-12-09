@@ -2,6 +2,7 @@ package com.git.amarradi.leafpad.fragment;
 
 import android.os.Bundle;
 import android.text.method.LinkMovementMethod;
+import android.text.util.Linkify;
 import android.view.View;
 import android.widget.TextView;
 
@@ -14,8 +15,8 @@ import com.git.amarradi.leafpad.R;
 
 import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 
 public class LicenseFragment extends Fragment {
 
@@ -29,6 +30,8 @@ public class LicenseFragment extends Fragment {
 
         TextView textView = view.findViewById(R.id.text_licenses);
         textView.setText(loadLicenseText());
+        // URLs antippbar machen (Projektseiten, Lizenztexte)
+        Linkify.addLinks(textView, Linkify.WEB_URLS);
         textView.setMovementMethod(LinkMovementMethod.getInstance());
 
         if (requireActivity() instanceof AppCompatActivity) {
@@ -41,35 +44,18 @@ public class LicenseFragment extends Fragment {
         }
     }
 
+    /** Liest assets/licenses.txt als UTF-8 (enthält ©, – und Trennlinien). */
     private String loadLicenseText() {
         StringBuilder builder = new StringBuilder();
-
-        InputStream is = null;
-        BufferedReader reader = null;
-
-        try {
-            is = requireContext().getAssets().open("licenses.txt");
-            reader = new BufferedReader(new InputStreamReader(is));
-
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(
+                requireContext().getAssets().open("licenses.txt"), StandardCharsets.UTF_8))) {
             String line;
             while ((line = reader.readLine()) != null) {
-                builder.append(line).append("\n");
+                builder.append(line).append('\n');
             }
-
         } catch (IOException e) {
-            builder.append(getString(R.string.error_loading_licenses));
-        } finally {
-            try {
-                if (reader != null) reader.close();
-            } catch (IOException ignored) {
-            }
-
-            try {
-                if (is != null) is.close();
-            } catch (IOException ignored) {
-            }
+            return getString(R.string.error_loading_licenses);
         }
-
         return builder.toString();
     }
 }

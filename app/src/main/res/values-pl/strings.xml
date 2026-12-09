@@ -101,8 +101,8 @@
     <string name="search_hint">Czego szukasz?</string>
     <string name="discard">Porzuć</string>
     <string name="startIconDescription">Pole wyszukiwania</string>
-    <string name="notification_of_change_description">Powiadom o zmianach w notatkach</string>
-    <string name="notification_of_change">Powiadomienie o zmianach</string>
+    <string name="notification_of_change_description">Pytaj o zapisanie zmian przy zamykaniu notatki</string>
+    <string name="notification_of_change">Pytaj przed zapisaniem</string>
     <string name="not_initialized">Leafpad nie został jeszcze zainicjowany!</string>
     <string name="unsaved_changes_message">Twoja notatka została zmieniona. Zapisać czy porzucić zmiany?</string>
     <string name="unsaved_changes_title">Niezapisane zmiany</string>
@@ -211,15 +211,21 @@
     <string name="drawer_open">Otwórz nawigację</string>
     <string name="drawer_rate">Oceń aplikację</string>
     <string name="format_clear">Wyczyść formatowanie</string>
-    <string name="fab_label_edit">Edytuj</string>
     <string name="format_italic">Kursywa</string>
     <string name="format_underline">Podkreślenie</string>
     <string name="format_bullet">Lista punktowana</string>
     <string name="format_heading">Nagłówek (H1, H2, H3)</string>
-    <string name="fab_read">Edycja zakończona</string>
+    <string name="fab_read">Czytaj notatkę</string>
     <string name="fab_edit">Edytuj notatkę</string>
-    <string name="fab_label_read">Czytaj</string>
     <string name="format_bold">Pogrubienie</string>
     <string name="expand_all">Rozwiń wszystko</string>
     <string name="collapse_all">Zwiń wszystko</string>
+    <string name="save_note">Zapisz</string>
+    <string name="share_title_dialog_title">Tytuł notatki</string>
+    <string name="share_title_dialog_message">Pozostaw puste, aby użyć domyślnego tytułu.</string>
+    <string name="toast_note_hidden">Notatka ukryta</string>
+    <string name="toast_note_visible">Notatka widoczna</string>
+    <string name="changelog_of">Lista zmian %s</string>
+    <string name="toast_note_unpinned">Notatka odpięta</string>
+    <string name="toast_note_pinned">Notatka przypięta</string>
 </resources>
