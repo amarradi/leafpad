@@ -8,8 +8,8 @@ Privat
 
 Shkrim dhe format
 • Krye, të trasha, të pjerrëta, të nënvizuara dhe lista me toptha
-• Shtyllë formatimi sipër tastierës, teksa shkruani
-• Mënyra lexim: shënimet hapen të formatuara hijshëm, prekni “Përpunojeni” që t’i ndryshoni
+• Shtyllë në fund: kaloni nga mënyra lexim (syze) në atë shkrim (penë) dhe anasjelltas, me butona formatimi
+• Mënyra lexim: shënimet hapen të formatuara hijshëm, prekni mbi penën që t’i ndryshoni
 • Mbajeni ekranin ndezur teksa lexoni, p.sh., për receta gatimi
 
 Sistemojini

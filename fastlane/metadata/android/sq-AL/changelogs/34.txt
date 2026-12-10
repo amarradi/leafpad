@@ -1,0 +1,14 @@
+Shtyllë përpunuesi
+• Kaloni nga mënyra lexim në atë shkrim, apo anasjelltas, që nga një shtyllë në fund, pa butona më që mbulojnë tekstin
+• Syze për mënyrën lexim, penë për atë shkrim, formatim te e njëjta shtyllë
+
+Shtoni tituj më shpejt
+• Mungon titulli? Jepeni mu aty
+• Shared text: set a title as soon as it arrives
+
+Pamje dhe ndreqje
+• Temë e gjelbër tanimë edhe në Android 7.1 deri te 14
+• Butoni i shtimit s’dridhet më në Android 10
+• U saktësuan tekste anglisht
+
+U përditësuan përkthime
