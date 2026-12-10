@@ -8,8 +8,8 @@ Soukromý
 
 Zapisování a formátování
 • Nadpisy, odrážkové seznamy, písmo tučně, s kurzívou nebo podtrženě
-• Formátovací lišta nad klávesnicí při psaní
-• Čtecí režim: poznámky se otevřou pěkně naformátované, klepněte na "Upravit" pro jejich změnu
+• Lišta dole: přepněte mezi čtecím (brýle) a psacím (pero) režimem pomocí formátovacích tlačítek
+• Čtecí režim: poznámky se otevřou pěkně naformátované, klepněte na pero pro jejich změnu
 • Nechte obrazovku zapnutou při čtení (např. pro recepty)
 
 Organizujte
