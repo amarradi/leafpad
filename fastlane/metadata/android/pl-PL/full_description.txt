@@ -8,8 +8,8 @@ Prywatność
 
 Pisanie i formatowanie
 • Nagłówki, pogrubienie, kursywa, podkreślenie oraz listy punktowane.
-• Pasek formatowania dostępny nad klawiaturą podczas pisania.
-• Tryb odczytu: notatki wyświetlają się w przejrzystej formie; aby wprowadzić zmiany, wystarczy wybrać opcję „Edytuj”.
+• Pasek na dole: przełączanie między trybem czytania (ikona okularów) a pisania (ikona pióra), z przyciskami formatowania.
+• Tryb czytania: notatki wyświetlają się w przejrzystej formie; aby je edytować, wystarczy stuknąć ikonę pióra.
 • Możliwość utrzymania włączonego ekranu podczas czytania (przydatne np. przy korzystaniu z przepisów).
 
 Porządkowanie
