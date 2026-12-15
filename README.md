@@ -9,6 +9,8 @@
      alt="Get it on F-Droid"
      height="80" width="220">](https://f-droid.org/packages/com.git.amarradi.leafpad/)
 
+➡️ [More apps by Marcus Radisch on Google Play](https://play.google.com/store/search?q=pub%3AMarcus%20Radisch&c=apps)
+
 Leafpad is a simple notebook. Write, edit and organize your notes – offline, without an account and without access to your personal data.
 
 > **Note:** This Leafpad app for Android is an independent project developed from scratch. It is not related to, based on, or affiliated with [Leafpad](http://tarot.freeshell.org/leafpad/), the lightweight GTK text editor for Linux.
