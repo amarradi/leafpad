@@ -51,7 +51,7 @@
     <string name="thanks">Gràcies Stefan, Stefan, Manuel, Falk i Stephanie per les vostres idees i per provar l\'aplicació.</string>
     <string name="statement">Escrivim llistes de compres, notes per a converses, llistes d\'embalatge per a vacances o aniversaris d\'amics. Tot són coses bones per no oblidar-les. És molt similar amb Déu, escriu les nostres bones i dolentes escriptures i les salva. Déu està per sobre de tot i simplement sap tot. Déu estima les persones i vol tenir una beca amb ells. Però això només és possible si ens veiem per Déu sense culpa. A través de la fe en Jesucrist, les nostres males escriptures (la nostra culpa) s\'esborren davant Déu. Jesús Crist va atonar per la nostra culpa a la creu del Calvari. Cada persona que accepta aquesta entrada en el llibre de la vida per sempre. Estàs registrat al llibre de la vida?</string>
     <string name="hide_note">faldilla aixecada</string>
-    <string name="translation_help">Ajuda\'ns a traduir l\'aplicació al teu idioma</string>
+    <string name="translation_help">Ajuda\'ns a traduir l\'aplicació al teu idioma a Weblate.</string>
     <string name="rev20_12">I vaig veure els morts, el gran i el petit, de peu davant del setial; i es van obrir llibres: i es va obrir un altre llibre, que és el llibre de la vida: i els morts van ser jutjats de les coses que es van escriure en els llibres, segons les seves obres. Revelació 20:12</string>
     <string name="its_opensource">El Leafpad és OpenSource</string>
     <string name="satisfied">Gaudint de la fulla?</string>
@@ -79,8 +79,9 @@
         <item quantity="other">%1$d notes imported</item>
     </plurals>
     <plurals name="notes_exported">
-        <item quantity="one">%1$d note backed up</item>
-        <item quantity="other">%1$d notes backed up</item>
+        <item quantity="one">%d nota exportada</item>
+        <item quantity="many">%d notes exportades</item>
+        <item quantity="other">%d notes exportades</item>
     </plurals>
     <string name="fileOpeningError">Error when opening the file.</string>
     <string name="delete">Delete</string>
