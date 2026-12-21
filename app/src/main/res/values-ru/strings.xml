@@ -220,9 +220,9 @@
     <string name="format_bold">Жирный</string>
     <string name="expand_all">Развернуть всё</string>
     <string name="collapse_all">Свернуть всё</string>
-    <string name="save_note">Save</string>
+    <string name="save_note">Сохранить</string>
     <string name="share_title_dialog_title">Заголовок записки</string>
-    <string name="share_title_dialog_message">Leave empty to use the default title.</string>
+    <string name="share_title_dialog_message">Оставьте пустым для использования заголовка по умолчанию.</string>
     <string name="toast_note_hidden">Замета скрыта</string>
     <string name="toast_note_visible">Заметка отображается</string>
     <string name="changelog_of">Изменения %s</string>
