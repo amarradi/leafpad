@@ -102,7 +102,7 @@
     <string name="discard">Отклонить</string>
     <string name="startIconDescription">Поле поиска</string>
     <string name="notification_of_change_description">Уведомление об изменениях в заметках</string>
-    <string name="notification_of_change">Уведомление об изменениях</string>
+    <string name="notification_of_change">Спросить перед сохранением</string>
     <string name="not_initialized">Leafpad еще не инициализирован!</string>
     <string name="unsaved_changes_message">Ваша заметка изменилась. Вы хотите сохранить или отменить изменения?</string>
     <string name="unsaved_changes_title">Несохраненные изменения</string>
@@ -220,12 +220,12 @@
     <string name="format_bold">Жирный</string>
     <string name="expand_all">Развернуть всё</string>
     <string name="collapse_all">Свернуть всё</string>
-    <string name="save_note">Save</string>
-    <string name="share_title_dialog_title">Title for the note</string>
-    <string name="share_title_dialog_message">Leave empty to use the default title.</string>
-    <string name="toast_note_hidden">Note hidden</string>
-    <string name="toast_note_visible">Note visible</string>
-    <string name="changelog_of">Changelog of %s</string>
-    <string name="toast_note_unpinned">Note unpinned</string>
-    <string name="toast_note_pinned">Note pinned</string>
+    <string name="save_note">Сохранить</string>
+    <string name="share_title_dialog_title">Заголовок записки</string>
+    <string name="share_title_dialog_message">Оставьте пустым для использования заголовка по умолчанию.</string>
+    <string name="toast_note_hidden">Замета скрыта</string>
+    <string name="toast_note_visible">Заметка отображается</string>
+    <string name="changelog_of">Изменения %s</string>
+    <string name="toast_note_unpinned">Заметка откреплена</string>
+    <string name="toast_note_pinned">Заметка закреплена</string>
 </resources>
