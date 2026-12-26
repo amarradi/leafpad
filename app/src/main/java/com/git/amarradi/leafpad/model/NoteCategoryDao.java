@@ -22,6 +22,16 @@ public interface NoteCategoryDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     void insertAll(List<NoteCategoryJoin> joins);
 
+    /**
+     * Verknüpft nur, wenn es die Kategorie noch gibt. IGNORE allein reicht nicht:
+     * Es greift in SQLite nicht bei verletzten Fremdschlüsseln.
+     */
+    @Query("""
+        INSERT OR IGNORE INTO note_category_join (note_id, category_id)
+        SELECT :noteId, id FROM categories WHERE id = :categoryId
+    """)
+    void insertIfCategoryExists(String noteId, long categoryId);
+
     // -------------------------------------------------
     // DELETE
     // -------------------------------------------------
@@ -76,7 +86,7 @@ public interface NoteCategoryDao {
 
         for (Long cid : categoryIds) {
             if (cid == null) continue;
-            insert(new NoteCategoryJoin(noteId, cid));
+            insertIfCategoryExists(noteId, cid);
         }
     }
 
