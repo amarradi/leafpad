@@ -177,13 +177,27 @@ public class CategoryFragment extends Fragment implements ColorPickerDialogListe
                 DialogHelper.showDeleteCategoryDialog(
                         requireContext(),
                         category.name,
-                        () -> categoryViewModel.deleteCategory(category)
+                        () -> deleteCategory(category)
                 );
 
             }
         });
 
         rv.setAdapter(adapter);
+    }
+
+    private void deleteCategory(CategoryEntity category) {
+        categoryViewModel.deleteCategory(category);
+
+        // Die ID darf nirgends in der Auswahl stehen bleiben, sonst scheitert das Speichern
+        // der Notiz am Fremdschlüssel (#368).
+        adapter.removeCategoryId(category.id);
+        if (initialSelectedCategoryIds != null) {
+            initialSelectedCategoryIds.remove(Long.valueOf(category.id));
+        }
+        if (noteViewModel != null) {
+            noteViewModel.onCategoryDeleted(category.id);
+        }
     }
 
     public void onColorPicked(int dialogId, int color) {

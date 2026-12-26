@@ -621,6 +621,24 @@ public class NoteViewModel extends AndroidViewModel {
         checkModified();
     }
 
+    /**
+     * Gelöschte Kategorie aus der Auswahl der Notiz entfernen. Auch aus dem Originalstand,
+     * da die DB die Verknüpfung selbst löscht (CASCADE) – sonst gälte die Notiz als ungespeichert.
+     */
+    public void onCategoryDeleted(long categoryId) {
+        removeCategoryId(originalCategoryIds, categoryId);
+        removeCategoryId(currentCategoryIds, categoryId);
+    }
+
+    private static void removeCategoryId(MutableLiveData<List<Long>> liveIds, long categoryId) {
+        List<Long> ids = liveIds.getValue();
+        if (ids == null || !ids.contains(categoryId)) return;
+
+        List<Long> remaining = new ArrayList<>(ids);
+        remaining.remove(Long.valueOf(categoryId));
+        liveIds.setValue(remaining);
+    }
+
     public LiveData<List<CategoryEntity>> getCategoriesForNote(String noteId) {
         return noteRepository.getCategoriesForNote(noteId);
     }
