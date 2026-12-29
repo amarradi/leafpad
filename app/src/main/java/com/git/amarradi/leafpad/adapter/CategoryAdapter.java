@@ -71,6 +71,12 @@ public class CategoryAdapter extends RecyclerView.Adapter<CategoryAdapter.Catego
         applyOrder();
     }
 
+    /** Gelöschte Kategorie aus der Auswahl nehmen, damit sie nicht mitgespeichert wird. */
+    public void removeCategoryId(long id) {
+        selectedCategoryIds.remove(Long.valueOf(id));
+        topIds.remove(id);
+    }
+
     private void applyOrder() {
         List<CategoryEntity> top = new ArrayList<>();
         List<CategoryEntity> rest = new ArrayList<>();

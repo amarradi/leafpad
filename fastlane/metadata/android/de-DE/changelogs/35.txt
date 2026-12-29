@@ -1,0 +1,5 @@
+Korrekturen
+• Kein Absturz mehr beim Speichern einer Notiz, nachdem eine ihrer Kategorien gelöscht wurde
+• Die übrigen Kategorien der Notiz bleiben erhalten
+
+Übersetzungen aktualisiert

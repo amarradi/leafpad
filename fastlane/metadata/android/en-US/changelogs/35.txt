@@ -1,0 +1,5 @@
+Fixes
+• No more crash when saving a note after deleting one of its categories
+• The note keeps its other categories
+
+Translations updated
