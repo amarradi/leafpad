@@ -1,0 +1,15 @@
+Muutmisriba
+• Vaheta lugemise ja kirjutamise vahel alaribal; ükski nupp ei varja enam su teksti
+• Lugemisrežiimi prillid, kirjutamise pliiats ja vormindamine asuvad samal ribal
+
+Pealkirjade kiirem lisamine
+• Pealkirja sisestus otse sisestusväljale
+• Jagatud tekst: sisesta pealkiri kohe, kui see saabub
+
+Välimus ja parandused
+• Roheline kujundus nüüd ka Android 7.1–14 jaoks
+• Lisamisnupp ei vilgu enam Android 10-s
+• Paremad ingliskeelsed tekstid
+• Üks luba vähem (WAKE_LOCK)
+
+Tõlked on uuendatud

@@ -1,3 +1,30 @@
-Lihtne märkmik, mis ei vaja tööks ühendust pilveteenusega ega eelda andmebaasi kasutamist ning õigusi nutiseadmes.
+Leafpad on lihtne märkmik. Kirjuta, muuda ja halda oma märkmeid – ilma võrguühendust kasutamata, ilma kontota ja ilma juurdepääsuta sinu isikuandmetele.
 
-Rakendus on avatud lähtekoodiga. Võid märkmeid koostada ja muuta ning peida kõrvaliste vaatajate eest.
+Privaatsus
+• Töötab täielikult võrguväliselt, ilma pilveta ja jälgimiseta
+• Sinu märkmed salvestatakse ainult sinu seadmesse
+• Peida märkmed uudishimulike silmade eest
+• Kustutatud märkmed eemaldatakse täielikult
+
+Kirjutamine ja vormindamine
+• Pealkirjad, paks kiri, kaldkiri, allajoonitud tekst ja loetelud
+• Alumine riba: vaheta lugemise (prillid) ja kirjutamise (pliiats) vahel, koos vormindamisnuppudega
+• Lugemisrežiim: märkmed avanevad kenasti vormindatuna, puuduta pliiatsit, et neid muuta
+• Hoia ekraan lugemise ajal sisse lülitatuna, nt retseptide puhul
+
+Korraldamine
+• Kategooriad oma nimede ja värvidega, märkme kohta nii palju, kui soovid
+• Tõsta olulised märkmed ülaosas esile
+• Järjesta kuupäeva või pealkirja järgi
+• Vaheta nimekirja- ja rastervaate vahel
+• Ava või peida kõik märkmed korraga
+• Otsi pealkirjade, teksti ja kategooriate hulgast
+
+Ja veel
+• Kõigi märkmete ja kategooriate varundamine ja taastamine ZIP-failina
+• Märkmete jagamine teiste rakendustega või märkmete loomine Leafpadiga jagatud tekstist
+• Uue märkme loomine otse rakenduse ikoonist (pikk vajutus)
+• Hele ja tume kuundus
+• Saadaval paljudes keeltes – aita tõlkida Weblate'is
+
+Leafpad on tasuta ja avatud lähtekoodiga tarkvara.
