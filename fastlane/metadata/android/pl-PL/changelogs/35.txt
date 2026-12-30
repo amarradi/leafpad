@@ -1,0 +1,5 @@
+Naprawiono
+• Koniec awarii podczas zapisywania notatki po usunięciu jednej z jej kategorii.
+• Notatka zachowuje swoje pozostałe kategorie.
+
+Zaktualizowano tłumaczenia.
