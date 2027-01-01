@@ -1,0 +1,5 @@
+Opravy
+• Žádná havárie při uložení poznámky po odstranění jedné z její kategoriích
+• Poznámka zanechává všechny ostatní kategorie
+
+Překlady aktualizovány
